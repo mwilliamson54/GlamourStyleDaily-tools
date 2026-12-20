@@ -88,6 +88,7 @@ const jsonLd = {
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
   </head>
   <body class={pageClass}>
     <a class="skip-link" href="#main">Skip to content</a>
