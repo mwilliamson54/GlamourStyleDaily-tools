@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = "Terms of Use – Glamour Style Daily";
+const description = "Official Terms of Use for Glamour Style Daily LLC. Review permitted use, intellectual property, disclaimers, and limitation of liability for glamourstyledaily.com.";
+
+const schema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glamourstyledaily.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Terms of Use', item: 'https://glamourstyledaily.com/terms/' },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} pageClass="info-page" schema={schema}>
+<nav aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+<li>Terms of Use</li>
+</ol>
+</nav>
+
+<article class="article">
+<h1>Terms of Use</h1>
+<p><strong>Effective Date:</strong> December 20, 2026 &middot; <strong>Entity:</strong> Glamour Style Daily LLC</p>
+<p>Welcome to <strong>glamourstyledaily.com</strong> (the "Service"), owned and operated by <strong>Glamour Style Daily LLC</strong> ("Company", "we", "us", or "our"). By accessing or using our website, interactive tools, or editorial content, you agree to be bound by these Terms of Use ("Terms"). If you do not agree to these Terms, please discontinue use of the Service immediately.</p>
+
+<h2>1. Eligibility and Permitted Use</h2>
+<p>You may use the Service only if you have the legal capacity to enter into a binding agreement under applicable law and are at least 13 years of age (or the minimum age of digital consent in your jurisdiction). Subject to your compliance with these Terms, Glamour Style Daily LLC grants you a limited, non-exclusive, non-transferable, revocable license to access and use our browser-based tools and guides for personal, non-commercial style planning.</p>
+
+<h2>2. Prohibited Conduct</h2>
+<p>When using the Service, you agree not to:</p>
+<ul>
+<li>Copy, scrape, crawl, mirror, or systematically harvest content, tool outputs, or source code for commercial republication or competing services without our prior written consent.</li>
+<li>Attempt to probe, scan, test the vulnerability of, or bypass security controls on our hosting infrastructure or Cloudflare Pages Functions endpoints.</li>
+<li>Submit automated spam, malicious payloads, or abusive content through our contact forms.</li>
+<li>Use the Service in any manner that violates applicable local, state, national, or international law.</li>
+</ul>
+
+<h2>3. Informational Purpose &amp; Professional Disclaimers</h2>
+<p>All tools, calculators, quizzes, and written guides on Glamour Style Daily are provided strictly for <strong>general informational, educational, and style-inspiration purposes</strong>:</p>
+<ul>
+<li><strong>No Professional Advice:</strong> Nothing on this website constitutes medical, dermatological, optometric, psychological, legal, or professional tailoring advice.</li>
+<li><strong>Tattoo Font Generator:</strong> Generated previews and PNG exports are visual reference concepts only, not final tattoo stencils. Always consult a licensed, professional tattoo artist to adapt lettering size, stroke weight, and spacing for your skin and placement.</li>
+<li><strong>Face Shape &amp; Eye Shape Detector:</strong> Shape classifications are geometric estimates affected by camera angle, focal length, lighting, and landmark placement.</li>
+<li><strong>Kibbe Body Type Test:</strong> This tool is an independent, unofficial interpretation inspired by the Kibbe styling framework and is not affiliated with or endorsed by David Kibbe.</li>
+<li><strong>Jean Size Calculator:</strong> Denim size recommendations are starting estimates based on general proportion formulas; actual fit varies significantly by brand, cut, rise, and fabric composition.</li>
+</ul>
+
+<h2>4. Intellectual Property Rights</h2>
+<p>All original text, editorial guides, UI/UX design, graphics, logos, software code, and compilation of content on the Service are the exclusive property of <strong>Glamour Style Daily LLC</strong> or its licensors and are protected by copyright, trademark, and other intellectual property laws. Third-party web fonts displayed in our lettering studio remain the property of their respective font foundries and open-source licenses.</p>
+
+<h2>5. Third-Party Links and External Services</h2>
+<p>Our Service may contain links to third-party websites or reference external services. Glamour Style Daily LLC does not control, endorse, or assume responsibility for the content, privacy policies, or practices of any third-party sites.</p>
+
+<h2>6. Disclaimer of Warranties</h2>
+<p>THE SERVICE AND ALL TOOLS ARE PROVIDED ON AN <strong>"AS IS"</strong> AND <strong>"AS AVAILABLE"</strong> BASIS WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF HARMFUL COMPONENTS.</p>
+
+<h2>7. Limitation of Liability</h2>
+<p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL <strong>GLAMOUR STYLE DAILY LLC</strong>, ITS OFFICERS, DIRECTORS, EMPLOYEES, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, OR GOODWILL ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF (OR INABILITY TO USE) THE SERVICE OR RELIANCE ON ANY TOOL OUTPUT.</p>
+
+<h2>8. Indemnification</h2>
+<p>You agree to indemnify, defend, and hold harmless Glamour Style Daily LLC from and against any claims, liabilities, damages, losses, and expenses (including reasonable attorneys’ fees) arising out of your violation of these Terms or misuse of the Service.</p>
+
+<h2>9. Modifications, Governing Law &amp; Severability</h2>
+<p>We reserve the right to modify, suspend, or discontinue any part of the Service or update these Terms at any time. Continued use of the Service after changes are posted constitutes acceptance of the revised Terms. If any provision of these Terms is held invalid or unenforceable, the remaining provisions shall remain in full force and effect.</p>
+
+<h2>10. Contact Information</h2>
+<p>Questions or legal notices regarding these Terms of Use may be directed to <strong>Glamour Style Daily LLC</strong> at <a href="mailto:glamourstyledaily@gmail.com">glamourstyledaily@gmail.com</a>.</p>
+</article>
+</BaseLayout>

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import studioImg from '../assets/images/studio-about.jpg';
+
+const title = "About Glamour Style Daily";
+const description = "Learn about Glamour Style Daily, our privacy-first browser style tools, editorial standards, and how we help people make confident everyday style decisions.";
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glamourstyledaily.com/' },
+      { '@type': 'ListItem', position: 2, name: 'About', item: 'https://glamourstyledaily.com/about/' },
+    ],
+  },
+  {
+    '@type': 'AboutPage',
+    '@id': 'https://glamourstyledaily.com/about/#webpage',
+    url: 'https://glamourstyledaily.com/about/',
+    name: title,
+    description,
+    about: { '@id': 'https://glamourstyledaily.com/#organization' },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Who builds and maintains Glamour Style Daily?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Glamour Style Daily is an independent web studio focused on practical, browser-based style and beauty utilities.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Why are all the tools free without sign-up?',
+        acceptedAnswer: { '@type': 'Answer', text: 'We believe everyday style planning tools should be fast, accessible, and free of account walls or invasive tracking.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do you store user photos or body measurements?',
+        acceptedAnswer: { '@type': 'Answer', text: 'No. All photo analysis, quiz scoring, and size calculations run locally in your browser.' },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} pageClass="info-page" schema={schema}>
+<nav aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+<li>About</li>
+</ol>
+</nav>
+
+<article class="article">
+<h1>About Glamour Style Daily</h1>
+<p>Glamour Style Daily is an independent digital studio built around one simple idea: everyday style decisions should feel clear, practical, and personal — never gatekept behind paywalls, sign-up forms, or confusing fashion jargon.</p>
+<p>Instead of asking you to scroll through endless trend lists or click through twenty ad-heavy slides, we build focused browser tools you can open and use in seconds. Whether you are testing tattoo lettering before a studio consultation, checking your face shape for a new pair of glasses, exploring your Kibbe silhouette family, or narrowing down your denim size before ordering online, every tool is designed to give you a useful starting point right away.</p>
+
+<figure class="editorial-figure">
+  <Image src={studioImg} alt="Sunlit studio desk with fabric swatches, open notebook, gold pen, ceramic coffee cup, and tortoiseshell glasses" width={1180} height={664} />
+  <figcaption>The Glamour Style Daily studio approach: tactile references, honest measurements, and calm, clutter-free tools.</figcaption>
+</figure>
+
+<h2>Why we started Glamour Style Daily</h2>
+<p>Most style questions happen in ordinary, everyday moments. You are sitting on the couch comparing two pairs of sunglasses online. You are thinking about a meaningful date or name for your first tattoo and wondering how it will look in cursive versus Old English. You are staring at a size chart from a denim brand in another country, trying to figure out whether your waist or hip measurement should win. Or you are curious about why certain jackets look effortless on you while others feel stiff or overwhelming.</p>
+<p>When we looked at the tools available online for these questions, we noticed the same three problems almost everywhere. First, many tools required creating an account or handing over an email address just to see a basic result. Second, photo-based tools routinely uploaded personal portraits to remote servers with vague privacy promises. Third, the accompanying advice was often either overly rigid—telling people they were "forbidden" from wearing certain cuts—or so vague that it left you no closer to making a decision.</p>
+<p>We built Glamour Style Daily to offer a calmer, more respectful alternative. Every utility on this site runs directly inside your web browser, works smoothly on both mobile phones and desktop monitors, and pairs instant interactive results with plain-language explanations.</p>
+
+<h2>What we offer today</h2>
+<p>Our studio currently focuses on four core areas where visual previews and structured proportions save time and reduce guesswork:</p>
+<ul>
+<li><strong><a href="/tattoo-font-generator/">Tattoo font generator</a>:</strong> A live lettering studio where you can type names, dates, coordinates, or short phrases and compare eight distinct lettering styles—including cursive, calligraphy, Old English, typewriter, graffiti, fine line, handwriting, and classic serif. You can test skin-tone contrast, toggle vertical layouts, preview placement scale on wrist, forearm, collarbone, or shoulder, convert dates to Roman numerals, and export a crisp high-resolution PNG reference to share with your tattoo artist.</li>
+<li><strong><a href="/face-shape-detector/">Face shape detector</a>:</strong> A private, on-device proportion guide. You can upload a photo, capture a still from your camera, or experiment with our demo silhouette. By dragging eight facial landmarks—or four eye landmarks in the eye-shape tab—you see real-time length-to-width and forehead-to-jaw ratios alongside practical eyewear and hairstyle guidance.</li>
+<li><strong><a href="/kibbe-body-type-test/">Kibbe body type test</a>:</strong> An independent, unofficial exploration of David Kibbe’s five style families and thirteen types. You can take the eight-question visual shape quiz or switch to Measurements mode using either centimetres or inches, helping you understand whether sharp, soft, balanced, relaxed, or compact clothing lines feel most natural on your frame.</li>
+<li><strong><a href="/jean-size-calculator/">Jean size calculator</a>:</strong> A practical denim starting-point estimator for both women’s (US, UK, EU) and men’s (waist × inseam) sizing. It accounts for height, weight, waist, hips, inseam, fabric stretch versus rigid cotton, and slim, straight, or relaxed cuts.</li>
+</ul>
+
+<h2>Our design philosophy: privacy by architecture</h2>
+<p>Privacy is not a checkbox in a footer for us; it is a technical requirement. When we designed the face shape detector, we made a deliberate engineering choice: no image data ever leaves your device. Photo decoding, canvas rendering, landmark dragging, and ratio calculations all execute locally in your browser’s memory.</p>
+<p>Even if you disconnect from the internet after loading the page, the tools continue to function. Camera streams are only requested when you explicitly press the camera button, and the stream is immediately stopped and released when you capture a still, switch modes, or leave the page. You can read the technical details in our <a href="/privacy/">Privacy Policy</a>.</p>
+
+<div class="callout-box">
+  <strong>Our core promise:</strong> No account walls, no hidden photo uploads, no body-shaming language, and no fake accuracy claims. Every tool clearly explains what it measures and where human judgment takes over.
+</div>
+
+<h2>How we build and test each tool</h2>
+<p>A style tool is only helpful if its math and ergonomics hold up in real life. Before publishing or updating any tool on Glamour Style Daily, we test it across three dimensions:</p>
+<ol>
+<li><strong>Mobile and desktop usability:</strong> Most people check a jean size or test a tattoo phrase on their phone while standing in a store or talking with friends. We design touch-friendly sliders, responsive tables, and canvas drag handles with proper touch-action support so mobile interactions feel as natural as desktop mouse control.</li>
+<li><strong>Honest edge-case handling:</strong> Real bodies and real faces rarely fit textbook templates. What happens when your waist points to one denim size and your hips point to another? Our calculator explicitly surfaces both numbers and explains why rigid denim favors fitting the larger measurement first. What happens when your Kibbe quiz score is close between two types? Our quiz highlights your runner-up type so you can compare both silhouettes.</li>
+<li><strong>Clear visual feedback:</strong> Every interactive control updates live status messages for screen readers and keyboard users, maintains high color contrast against our warm cream paper palette, and avoids layout shifts.</li>
+</ol>
+
+<h2>Our approach to inclusive, respectful style guidance</h2>
+<p>Fashion and beauty content has a long history of making people feel like their natural features are problems to be "fixed" or "hidden." We reject that framing completely. An oblong face does not need to be "corrected"; a soft jawline is not a flaw; a curvy hip-to-waist ratio is not an inconvenience.</p>
+<p>Instead, we treat proportions as neutral geometry. Knowing that your cheekbones are your widest facial point simply helps you understand why certain glasses frames feel harmonious. Knowing that your shoulders are broad and straight helps you understand why unconstructed jackets drape so well on you. Style is a creative practice, not a compliance test. Take the suggestions that excite you, ignore the ones that do not fit your lifestyle, and wear what makes you feel comfortable in your own skin.</p>
+
+<h2>Editorial independence and transparency</h2>
+<p>Every guide on Glamour Style Daily is written and reviewed in-house. We do not copy or spin articles from other websites, and we do not fabricate user testimonials, clinical accuracy percentages, or celebrity endorsements. Whenever we reference an external framework—such as the Kibbe image-identity system—we state clearly that our tool is an independent, unofficial interpretation created for style inspiration.</p>
+<p>When readers write in with a correction, a sizing nuance, or a bug report, we review the feedback and update both the tool logic and the written guide. You can read our full standards on the <a href="/editorial-policy/">Editorial Policy</a> page.</p>
+
+<h2>How our four tools work together</h2>
+<p>Each utility on Glamour Style Daily solves a specific everyday question on its own, yet many readers use them together when planning a seasonal refresh or a major personal style shift. For example, if you are updating your daily look, you might begin with the <a href="/face-shape-detector/">Face Shape Detector</a> to narrow down eyeglass frames and haircut proportions that complement your natural bone structure. From there, the <a href="/kibbe-body-type-test/">Kibbe Body Type Test</a> helps you think about fabric weight, shoulder tailoring, and overall outfit rhythm so your tops, jackets, and dresses feel cohesive rather than pieced together.</p>
+<p>When it is time to shop for wardrobe staples, the <a href="/jean-size-calculator/">Jean Size Calculator</a> translates your waist, hip, height, and weight into practical US, UK, EU, and waist-by-inseam starting points—saving you from ordering three wrong sizes online. And if you are planning something deeply personal like body art, the <a href="/tattoo-font-generator/">Tattoo Font Generator</a> gives you a calm space to compare script, calligraphy, blackletter, typewriter, and serif lettering against realistic skin-tone backgrounds before you ever book a consultation.</p>
+<p>Our long-term goal is to keep every tool fast, lightweight, and distraction-free. We regularly audit our pages for mobile responsiveness, keyboard accessibility, and clean structured data so whether you arrive from a search engine or bookmark the studio for later, you get straight to the answer you need.</p>
+
+<h2>Frequently asked questions about our studio</h2>
+<div class="faq-list">
+  <details class="faq-item" open>
+    <summary>Who builds and maintains Glamour Style Daily?</summary>
+    <p>Glamour Style Daily is an independent web studio focused on practical, browser-based style and beauty utilities. We handle design, engineering, and editorial writing in-house so the tools and the written guides stay aligned.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Why are all the tools free without sign-up?</summary>
+    <p>We believe everyday style planning tools should be fast, accessible, and free of account walls or invasive tracking. You should be able to check a size or preview a font in thirty seconds without handing over your email.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Do you store user photos or body measurements?</summary>
+    <p>No. All photo analysis, quiz scoring, and size calculations run locally in your browser. Nothing is uploaded to our servers or saved in a database.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Can I suggest a new tool or font style?</summary>
+    <p>Yes! We love hearing what would make your daily style decisions easier. Visit our <a href="/contact/">Contact page</a> to send us a message or feature suggestion.</p>
+  </details>
+</div>
+
+<h2>Get in touch with us</h2>
+<p>Have you spotted a calculation quirk, a broken layout on a specific phone, or a lettering style you wish our tattoo studio included? We read every note from readers. Head over to our <a href="/contact/">Contact page</a> or email us directly at <a href="mailto:glamourstyledaily@gmail.com">glamourstyledaily@gmail.com</a>.</p>
+</article>
+</BaseLayout>

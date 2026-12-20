@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaceTool from '../components/FaceTool.astro';
+import { Image } from 'astro:assets';
+import faceImg from '../assets/images/face-shape-editorial.jpg';
+
+const title = "Free Face Shape Detector – Private & Online";
+const description = "Use our face shape detector online free to find your face shape from a photo or camera. Private, on-device results with glasses and hairstyle tips.";
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glamourstyledaily.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Face Shape Detector', item: 'https://glamourstyledaily.com/face-shape-detector/' },
+    ],
+  },
+  {
+    '@type': 'WebApplication',
+    name: 'Free Face Shape Detector',
+    url: 'https://glamourstyledaily.com/face-shape-detector/',
+    description,
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'HowTo',
+    name: 'How to detect your face shape privately online',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: 'Choose a photo or camera', text: 'Upload a clear front-facing photo or start your browser camera.' },
+      { '@type': 'HowToStep', position: 2, name: 'Align the guide points', text: 'Drag the 8 face guide handles onto your forehead, cheekbones, jawline, and chin on your own device.' },
+      { '@type': 'HowToStep', position: 3, name: 'Review your result', text: 'See your closest face shape, measured ratios, and tailored glasses and hairstyle ideas.' },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Is the face shape detector accurate?', acceptedAnswer: { '@type': 'Answer', text: 'It gives a helpful estimate based on your proportions. Camera angle, lighting, and expression can affect the result.' } },
+      { '@type': 'Question', name: 'Is this face shape detector safe? Are my photos uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, it is private by design. Your photo is analysed on your device in your browser and is never uploaded, saved, or sent anywhere.' } },
+      { '@type': 'Question', name: 'What are the six face shapes?', acceptedAnswer: { '@type': 'Answer', text: 'The six common face shapes are oval, round, square, oblong, heart, and diamond.' } },
+      { '@type': 'Question', name: 'Can it detect my eye shape too?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Switch to the Eye shape note tab to place 4 points on one eye and get a gentle eye shape guide.' } },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} pageClass="tool-page" schema={schema}>
+<nav aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+<li>Face Shape Detector</li>
+</ol>
+</nav>
+
+<article class="article">
+<h1>Free Face Shape Detector</h1>
+<p>Use this face shape detector online free to get a quick read on your face shape from a photo or your camera. It is made for everyday style decisions like glasses, hairstyles, and makeup balance. The best part is privacy: your photo is analysed on your device and never uploaded or stored.</p>
+<p>Whether you searched for a face shape detector app, a face shape detector online camera tool, or a way to check your shape from a photo, this page gives you one simple place to do it. You can also explore eye shape notes, glasses tips, and hairstyle ideas below.</p>
+
+
+<FaceTool />
+
+<figure class="editorial-figure">
+  <Image src={faceImg} alt="Tortoiseshell and gold geometric eyeglasses with a silk scarf on warm cream stone" width={1180} height={664} />
+  <figcaption>Balanced eyewear and styling choices start with understanding your natural facial proportions.</figcaption>
+</figure>
+
+
+
+<h2>How this face shape detector works</h2>
+<ol>
+<li><strong>Choose a photo or camera.</strong> Upload a clear front-facing photo or use your camera. Good lighting and a neutral expression help the result.</li>
+<li><strong>Get an on-device estimate.</strong> The tool looks at simple proportions like face length, forehead, cheekbones, and jawline. It runs in your browser, not on a server.</li>
+<li><strong>Review your result.</strong> See your closest face shape, learn what it means, and use the glasses and hairstyle sections to plan your next look.</li>
+</ol>
+
+<h2>Face shape detector online: photo or camera</h2>
+<p>This face shape detector online works with both a photo upload and a live camera option. If you prefer a quick check, upload a photo you already have. If you want a fresh image, use the face shape detector online camera mode and take a picture in good light. Either way, the goal is the same: a clear, front-facing view of your face.</p>
+<p>People often ask for a face shape detector app. This tool works in your browser, so you do not need to install anything. It feels like an app, but it runs on the web and works on phones, tablets, and computers. That makes it easy to try when you are shopping for glasses or planning a haircut.</p>
+<p>If you want a face shape detector by photo, pick an image where your head is straight and your hair is not covering your forehead or jaw. If you want to use the camera, hold your phone at eye level and face the light. A simple, even photo usually gives a more useful result than a dramatic angle.</p>
+
+<h2>Is this face shape detector accurate and safe?</h2>
+<p>A face shape detector accurate result depends on the photo. Face shape is not a perfect math problem. Most faces are a mix of shapes, and things like camera angle, lighting, smile, hairline, and head tilt can change what the tool sees. That is why this tool gives an estimate, not a label you have to live by.</p>
+<p>If you are wondering whether this face shape detector safe to use, the answer is built into how it works. Your photo is analysed on your device in your browser. It is not uploaded, saved, or sent anywhere. The camera is only used after you choose to start it, and it stops when you finish. You can even go offline after the page loads and the tool still works.</p>
+<p>For the best result, use a front-facing photo with even light, keep your chin level, and avoid heavy filters. If your result changes between photos, that is normal. Try two or three clear photos and look for the shape that shows up most often.</p>
+
+<h2>The six common face shapes</h2>
+<p>Most face shape guides use six common shapes. Your face may blend features from more than one.</p>
+<table>
+<caption>Face shapes and common style directions</caption>
+<thead>
+<tr>
+<th scope="col">Shape</th>
+<th scope="col">Common traits</th>
+<th scope="col">Glasses direction</th>
+<th scope="col">Hairstyle direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oval</td>
+<td>Face length a bit longer than width, softly curved jaw</td>
+<td>Most frames work; slightly wider frames can keep balance</td>
+<td>Many styles work; layers and side parts can frame the face</td>
+</tr>
+<tr>
+<td>Round</td>
+<td>Similar length and width, soft cheeks and jaw</td>
+<td>Angular or rectangular frames add definition</td>
+<td>Height at the crown and longer layers can add length</td>
+</tr>
+<tr>
+<td>Square</td>
+<td>Strong jawline, forehead and jaw similar in width</td>
+<td>Round or oval frames soften angles</td>
+<td>Soft waves, layers, and side parts can soften corners</td>
+</tr>
+<tr>
+<td>Oblong</td>
+<td>Face longer than it is wide, straighter sides</td>
+<td>Taller or wider frames add width</td>
+<td>Fringes, waves, and side volume can balance length</td>
+</tr>
+<tr>
+<td>Heart</td>
+<td>Wider forehead, narrower chin</td>
+<td>Light-rimmed or bottom-light frames can balance</td>
+<td>Chin-length cuts and side-swept bangs can add balance</td>
+</tr>
+<tr>
+<td>Diamond</td>
+<td>Cheekbones widest, narrower forehead and jaw</td>
+<td>Oval, cat-eye, or rimless frames can soften angles</td>
+<td>Fringes and volume near forehead or jaw can balance width</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Face shape detector for glasses</h2>
+<p>If you need a face shape detector for glasses, the goal is not to follow strict rules. It is to find frames that balance your features. After you get your result, use these starting points.</p>
+<ul>
+<li><strong>Oval:</strong> Most frames work. Try shapes that are as wide as or slightly wider than your face.</li>
+<li><strong>Round:</strong> Rectangular, square, or geometric frames can add structure.</li>
+<li><strong>Square:</strong> Round, oval, or thinner frames can soften strong angles.</li>
+<li><strong>Oblong:</strong> Taller frames or styles with more width can balance face length.</li>
+<li><strong>Heart:</strong> Light, rounded, or bottom-light frames can balance a wider forehead.</li>
+<li><strong>Diamond:</strong> Oval, cat-eye, or rimless frames can highlight cheekbones without adding width.</li>
+</ul>
+<p>Frame size matters as much as frame shape. A frame that is too narrow can make your face look wider, and a frame that is too wide can slip or overwhelm your features. When possible, try frames in person or use a virtual try-on from a retailer.</p>
+
+<h2>Face shape detector for hairstyles and haircuts</h2>
+<p>A face shape detector for hairstyles can help you choose where to add volume, where to keep lines soft, and whether bangs or layers might suit you. Think of it as a starting point, not a rulebook. Hair texture, density, lifestyle, and personal style matter just as much as face shape.</p>
+<p>For short hair, focus on shape around the jaw and cheekbones. For medium hair, layers and parting can change the balance a lot. For long hair, face-framing pieces, waves, and fringe can add width or length where you want it. If you want a haircut change, bring a photo and your face shape result to your stylist and ask what will work with your hair type.</p>
+
+<h2>Face shape detector for men</h2>
+<p>This face shape detector for men works the same way as it does for anyone else. Face shape is about proportions, not gender. Men can use the result for haircuts, beard shape, and glasses. For example, a square face may suit softer layers or a bit of height on top, while a round face may benefit from sharper angles and volume at the crown.</p>
+<p>Beards can also change how the jaw looks. A fuller beard can add width or length, while a shorter beard can show more of the natural jawline. If you wear glasses, consider frame width and bridge fit along with the shape.</p>
+
+<h2>Eye shape detector notes</h2>
+<p>Many people also look for an eye shape detector. This page includes a simple eye shape section because eye proportions can help with makeup and eyewear choices. From a photo, it is possible to estimate general features like whether eyes look more round or more almond, or whether the outer corners tilt slightly up or down.</p>
+<p>But some eye features cannot be judged reliably from a photo. Hooded, monolid, and deep-set eye structure depend on eyelid anatomy and how the eye looks in motion. For that reason, treat eye shape results as a gentle guide. Your eyes are normal and valid in every shape. The goal is to find styles that feel good to you, not to rank features.</p>
+
+<section>
+<h2>Frequently asked questions</h2>
+
+<h3>Is the face shape detector accurate?</h3>
+<p>It gives a helpful estimate, not a perfect answer. Camera angle, lighting, expression, hairline, and head tilt can change the result. If you get different results, try a clear front-facing photo and use the shape that appears most often.</p>
+
+<h3>Is this face shape detector safe? Are my photos uploaded?</h3>
+<p>Yes, it is designed to be private. Your photo is analysed on your device in your browser. It is not uploaded, saved, or sent anywhere. The camera only starts when you choose it and stops when you finish.</p>
+
+<h3>Does it work with a camera and with a photo?</h3>
+<p>Yes. You can upload a photo or use your camera. Both options work in the browser. A clear, front-facing image with even light usually gives the best result.</p>
+
+<h3>Can I use it on my phone? Is there an app?</h3>
+<p>You can use it on your phone in a web browser. There is no separate app to install. If you searched for a face shape detector app, this browser tool gives you the same kind of result without a download.</p>
+
+<h3>What are the six face shapes?</h3>
+<p>The six common face shapes are oval, round, square, oblong, heart, and diamond. Many faces are a mix of two shapes, so use the result as a style guide rather than a strict label.</p>
+
+<h3>How do I choose glasses for my face shape?</h3>
+<p>Start by looking for balance. Round faces often suit angular frames, square faces often suit rounder frames, and oblong faces often suit taller or wider frames. Frame fit and comfort matter just as much as shape.</p>
+
+<h3>Which hairstyle suits my face shape?</h3>
+<p>Use your face shape to decide where to add volume or softness. For example, round faces often suit height at the crown, while heart faces often suit chin-length styles or side-swept bangs. Your hair texture and daily routine should guide the final choice.</p>
+
+<h3>Can it detect my eye shape too?</h3>
+<p>It can give a simple eye shape note based on visible proportions in a photo. Some eyelid features, like hooded or monolid eyes, are hard to detect from a still image, so use the eye result as a gentle guide.</p>
+</section>
+
+<h2>Related tools</h2>
+<p>Try more free style tools on Glamour Style Daily.</p>
+<ul>
+<li><a href="/kibbe-body-type-test/">Free Kibbe body type test</a> — Explore your Kibbe style type with a quick quiz.</li>
+<li><a href="/tattoo-font-generator/">Free tattoo font generator</a> — Preview tattoo lettering styles for names, dates, and phrases.</li>
+<li><a href="/jean-size-calculator/">Jean size calculator</a> — Estimate a starting jean size using your measurements.</li>
+</ul>
+
+<p>Results are estimates based on proportions and are affected by camera angle, lighting, expression, hair, and image quality. They are for style inspiration, not professional, medical, or cosmetic advice. Use them as a starting point and trust what looks and feels good to you.</p>
+
+</article>
+</BaseLayout>

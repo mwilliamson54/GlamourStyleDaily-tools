@@ -1,0 +1,83 @@
+---
+const path = Astro.url.pathname;
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/tattoo-font-generator/', label: 'Tattoo fonts' },
+  { href: '/face-shape-detector/', label: 'Face shape' },
+  { href: '/kibbe-body-type-test/', label: 'Kibbe test' },
+  { href: '/jean-size-calculator/', label: 'Jean size' },
+  { href: '/about/', label: 'Our story' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+function isActive(href: string) {
+  return href === '/' ? path === '/' : path.startsWith(href);
+}
+---
+
+<div class="top-note">
+  <div class="top-note__inner">
+    <span>Free tools · Made for real-life style decisions</span>
+    <span>Privacy-first · No sign-up · Browser based</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">✳</span>
+      <span class="brand__text">
+        <span>Glamour Style Daily</span>
+        <span>Style tools studio</span>
+      </span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open navigation menu"
+    >
+      <span class="nav-toggle__bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="nav-toggle__label">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      {links.map((link) => <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.querySelector<HTMLElement>('#primary-nav');
+
+  if (toggle && nav) {
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      nav.classList.remove('is-open');
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+      nav.classList.toggle('is-open', !open);
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+  }
+</script>

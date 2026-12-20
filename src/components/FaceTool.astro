@@ -1,0 +1,906 @@
+---
+const faceLabels = [
+  { key: 'top', label: 'Forehead top' },
+  { key: 'fL', label: 'Forehead left' },
+  { key: 'fR', label: 'Forehead right' },
+  { key: 'cL', label: 'Cheek left' },
+  { key: 'cR', label: 'Cheek right' },
+  { key: 'jL', label: 'Jaw left' },
+  { key: 'jR', label: 'Jaw right' },
+  { key: 'chin', label: 'Chin' },
+];
+
+const eyeLabels = [
+  { key: 'inner', label: 'Inner corner' },
+  { key: 'outer', label: 'Outer corner' },
+  { key: 'upper', label: 'Upper lid' },
+  { key: 'lower', label: 'Lower lid' },
+];
+---
+
+<section class="face-tool tool-card" aria-labelledby="face-tool-heading">
+  <div class="tool-head">
+    <span class="tool-kicker">Live tool · Private by design</span>
+    <h2 id="face-tool-heading">Find your closest face shape on your own device</h2>
+    <p>
+      Upload a front-facing photo, use your camera, or explore the demo silhouette. Drag the guide
+      points to match your features; nothing leaves your browser.
+    </p>
+  </div>
+
+  <div class="face-tabs mode-tabs" role="tablist" aria-label="Detection mode">
+    <button class="btn face-tab is-active" type="button" data-face-mode="face" role="tab" aria-selected="true">
+      Face shape
+    </button>
+    <button class="btn face-tab" type="button" data-face-mode="eye" role="tab" aria-selected="false">
+      Eye shape note
+    </button>
+  </div>
+
+  <div class="face-grid">
+    <div class="panel face-controls">
+      <div class="button-row face-inputs">
+        <label class="btn btn--primary upload-label" for="face-file">
+          Choose photo
+          <input id="face-file" type="file" accept="image/*" />
+        </label>
+        <button class="btn" id="face-camera" type="button">Use camera</button>
+        <button class="btn" id="face-capture" type="button" hidden>Capture still</button>
+        <button class="btn" id="face-stop" type="button" hidden>Stop camera</button>
+        <button class="btn" id="face-demo" type="button">Try demo</button>
+      </div>
+
+      <p class="privacy-pill">🔒 Photos stay on your device · no upload, no storage</p>
+      <p class="status" id="face-status" role="status" aria-live="polite">
+        Start with a photo, camera, or the demo. Then drag the points onto your features.
+      </p>
+
+      <div class="guide-help" id="face-guide-help">
+        <span class="control-label">Face guide · 8 points</span>
+        <ul>
+          {faceLabels.map((item) => <li>{item.label}</li>)}
+        </ul>
+      </div>
+
+      <div class="guide-help" id="eye-guide-help" hidden>
+        <span class="control-label">Eye guide · 4 points</span>
+        <p>Place the corners and the highest / lowest visible lid points on one eye.</p>
+        <ul>
+          {eyeLabels.map((item) => <li>{item.label}</li>)}
+        </ul>
+      </div>
+
+      <div class="button-row">
+        <button class="btn btn--small" id="face-auto" type="button">Try automatic guide</button>
+        <button class="btn btn--small" id="face-reset" type="button">Reset points</button>
+        <button class="btn btn--small" id="face-download" type="button">Save annotated preview</button>
+      </div>
+
+      <div class="result-card" id="face-result" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="face-stage panel">
+      <div class="canvas-wrap">
+        <canvas id="face-canvas" width="720" height="720" aria-label="Face landmark editor"></canvas>
+        <div class="canvas-placeholder" id="face-placeholder">
+          <span class="canvas-placeholder__mark">✳</span>
+          <strong>Your canvas is ready</strong>
+          <span>Upload a photo, start the camera, or try the demo silhouette.</span>
+        </div>
+      </div>
+      <div class="stage-footer">
+        <span id="face-mode-caption">Face proportions · drag each handle</span>
+        <span>Private · on-device</span>
+      </div>
+    </div>
+  </div>
+
+  <video id="face-video" playsinline muted hidden></video>
+</section>
+
+<script>
+  const rootElement = document.querySelector('.face-tool');
+
+  if (rootElement) {
+    const root = rootElement;
+    interface Point {
+      x: number;
+      y: number;
+    }
+
+    type Points = Record<string, Point>;
+
+    const faceDefaults: Points = {
+      top: { x: 0.5, y: 0.08 },
+      fL: { x: 0.27, y: 0.31 },
+      fR: { x: 0.73, y: 0.31 },
+      cL: { x: 0.19, y: 0.52 },
+      cR: { x: 0.81, y: 0.52 },
+      jL: { x: 0.3, y: 0.76 },
+      jR: { x: 0.7, y: 0.76 },
+      chin: { x: 0.5, y: 0.94 },
+    };
+
+    const eyeDefaults: Points = {
+      inner: { x: 0.38, y: 0.51 },
+      outer: { x: 0.66, y: 0.48 },
+      upper: { x: 0.52, y: 0.44 },
+      lower: { x: 0.52, y: 0.57 },
+    };
+
+    const faceResults: Record<string, { title: string; note: string; tips: string[] }> = {
+      oval: {
+        title: 'Oval',
+        note: 'Your length and width are softly balanced, with a gently shaped jaw.',
+        tips: [
+          'Most glasses frames work; slightly wider styles keep the balance.',
+          'Layers, side parts, and soft waves frame the face beautifully.',
+          'Try a few necklines — balanced shapes rarely need heavy correction.',
+        ],
+      },
+      round: {
+        title: 'Round',
+        note: 'Face length and width are close, with a soft cheek and jaw line.',
+        tips: [
+          'Angular or rectangular frames can add definition.',
+          'Height at the crown and longer layers can create length.',
+          'Avoid cutting everything at the same wide mid-face point.',
+        ],
+      },
+      square: {
+        title: 'Square',
+        note: 'Forehead and jaw are similar in width, with a more defined jawline.',
+        tips: [
+          'Round or oval frames soften strong angles.',
+          'Soft waves, layers, and side parts ease the corners.',
+          'A beard shaped with softer edges can also change the jaw impression.',
+        ],
+      },
+      oblong: {
+        title: 'Oblong',
+        note: 'Your face is noticeably longer than it is wide, with fairly straight sides.',
+        tips: [
+          'Taller or wider frames add balance to length.',
+          'Fringes, waves, and side volume can shorten the face visually.',
+          'Mid-length cuts often work better than very long, flat styles.',
+        ],
+      },
+      heart: {
+        title: 'Heart',
+        note: 'The forehead is wider than the jaw and chin, giving a gentle taper.',
+        tips: [
+          'Light-rimmed or bottom-light frames balance a wider forehead.',
+          'Chin-length cuts and side-swept bangs add softness near the jaw.',
+          'Volume near the lower face can even out the top-to-bottom balance.',
+        ],
+      },
+      diamond: {
+        title: 'Diamond',
+        note: 'Cheekbones are the widest point, with a narrower forehead and jaw.',
+        tips: [
+          'Oval, cat-eye, or rimless frames highlight cheekbones softly.',
+          'Fringes can add width at the forehead.',
+          'Volume near the jaw or chin can balance strong cheekbones.',
+        ],
+      },
+    };
+
+    const eyeResults: Record<string, { title: string; note: string; tips: string[] }> = {
+      almond: {
+        title: 'Almond-leaning eye',
+        note: 'The opening looks longer than it is tall, with a balanced corner line.',
+        tips: [
+          'Soft liner close to the lashes keeps the natural shape visible.',
+          'Warm shimmer can highlight the centre of the lid.',
+          'Most frame shapes work; focus on fit and pupil position.',
+        ],
+      },
+      round: {
+        title: 'Round-leaning eye',
+        note: 'The opening looks taller relative to its width, creating a soft, open shape.',
+        tips: [
+          'Winged liner can add a little outward length.',
+          'A softer lower lid line keeps the look gentle.',
+          'Cat-eye and angular frames can create pleasing contrast.',
+        ],
+      },
+      upturned: {
+        title: 'Upturned outer corner',
+        note: 'The outer corner sits higher than the inner corner.',
+        tips: [
+          'Liner that follows the natural lift can look effortless.',
+          'Keep the outer flick short if you want a softer effect.',
+          'Round or aviator frames can balance the upward line.',
+        ],
+      },
+      downturned: {
+        title: 'Downturned outer corner',
+        note: 'The outer corner sits lower than the inner corner.',
+        tips: [
+          'A tiny upward flick at the outer corner can brighten the eye.',
+          'Keep shadow soft near the outer corner to avoid dragging it down.',
+          'Cat-eye frames can echo a gentle lift.',
+        ],
+      },
+    };
+
+    const canvas = root.querySelector('#face-canvas') as HTMLCanvasElement;
+    const ctx = canvas.getContext('2d')!;
+    const video = root.querySelector('#face-video') as HTMLVideoElement;
+    const fileInput = root.querySelector('#face-file') as HTMLInputElement;
+    const status = root.querySelector('#face-status') as HTMLElement;
+    const result = root.querySelector('#face-result') as HTMLElement;
+    const placeholder = root.querySelector('#face-placeholder') as HTMLElement;
+    const modeCaption = root.querySelector('#face-mode-caption') as HTMLElement;
+    const cameraButton = root.querySelector('#face-camera') as HTMLButtonElement;
+    const captureButton = root.querySelector('#face-capture') as HTMLButtonElement;
+    const stopButton = root.querySelector('#face-stop') as HTMLButtonElement;
+    const faceHelp = root.querySelector('#face-guide-help') as HTMLElement;
+    const eyeHelp = root.querySelector('#eye-guide-help') as HTMLElement;
+    const autoButton = root.querySelector('#face-auto') as HTMLButtonElement;
+
+    let mode: 'face' | 'eye' = 'face';
+    let facePoints: Points = clone(faceDefaults);
+    let eyePoints: Points = clone(eyeDefaults);
+    let source: HTMLImageElement | HTMLVideoElement | null = null;
+    let sourceIsDemo = true;
+    let objectUrl: string | null = null;
+    let stream: MediaStream | null = null;
+    let dragKey: string | null = null;
+    let frame = 0;
+
+    function clone(points: Points): Points {
+      return Object.fromEntries(Object.entries(points).map(([key, value]) => [key, { ...value }]));
+    }
+
+    function activePoints(): Points {
+      return mode === 'face' ? facePoints : eyePoints;
+    }
+
+    function clamp(value: number, min: number, max: number) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function sourceSize() {
+      if (source instanceof HTMLVideoElement && source.videoWidth) {
+        return { width: source.videoWidth, height: source.videoHeight };
+      }
+      if (source instanceof HTMLImageElement && source.naturalWidth) {
+        return { width: source.naturalWidth, height: source.naturalHeight };
+      }
+      const isPortrait = window.innerHeight > window.innerWidth;
+      return isPortrait ? { width: 540, height: 720 } : { width: 840, height: 560 };
+    }
+
+    function syncCanvasSize() {
+      const { width, height } = sourceSize();
+      const maxDim = 960;
+      const scale = Math.min(1, maxDim / Math.max(width, height));
+      const targetW = Math.max(1, Math.round(width * scale));
+      const targetH = Math.max(1, Math.round(height * scale));
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      canvas.style.aspectRatio = `${targetW} / ${targetH}`;
+    }
+
+    function fitRect() {
+      const { width, height } = sourceSize();
+      const scale = Math.min(canvas.width / width, canvas.height / height);
+      const drawWidth = width * scale;
+      const drawHeight = height * scale;
+      return {
+        x: (canvas.width - drawWidth) / 2,
+        y: (canvas.height - drawHeight) / 2,
+        width: drawWidth,
+        height: drawHeight,
+      };
+    }
+
+    function toPixel(point: Point) {
+      const rect = fitRect();
+      return { x: rect.x + point.x * rect.width, y: rect.y + point.y * rect.height };
+    }
+
+    function drawDemo() {
+      const rect = fitRect();
+      const cx = rect.x + rect.width / 2;
+      const cy = rect.y + rect.height / 2;
+      const radius = Math.min(rect.width, rect.height) * 0.32;
+
+      const glow = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.5);
+      glow.addColorStop(0, 'rgba(205, 185, 230, 0.65)');
+      glow.addColorStop(1, 'rgba(247, 242, 232, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
+
+      ctx.fillStyle = '#3b1f3a';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - radius * 0.6, radius * 1.18, radius * 1.28, 0, Math.PI, 0);
+      ctx.fill();
+
+      const skin = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+      skin.addColorStop(0, '#f2d9c8');
+      skin.addColorStop(1, '#c88f72');
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, radius * 0.88, radius * 1.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(59, 31, 58, 0.52)';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      [-1, 1].forEach((side) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + side * radius * 0.45, cy - radius * 0.18);
+        ctx.lineTo(cx + side * radius * 0.16, cy - radius * 0.15);
+        ctx.stroke();
+      });
+
+      ctx.strokeStyle = '#8d4a3e';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(cx, cy + radius * 0.42, radius * 0.28, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
+
+    function drawGuide() {
+      const points = activePoints();
+      const isFace = mode === 'face';
+      const accent = isFace ? '#f05a45' : '#3b1f3a';
+
+      ctx.save();
+      ctx.setLineDash([8, 7]);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+
+      if (isFace) {
+        const order = ['top', 'fL', 'cL', 'jL', 'chin', 'jR', 'cR', 'fR'];
+        order.forEach((key, index) => {
+          const point = toPixel(points[key]);
+          if (index === 0) ctx.moveTo(point.x, point.y);
+          else ctx.lineTo(point.x, point.y);
+        });
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.setLineDash([3, 6]);
+        ctx.strokeStyle = 'rgba(255, 253, 248, 0.9)';
+        ctx.beginPath();
+        const top = toPixel(points.top);
+        const chin = toPixel(points.chin);
+        ctx.moveTo(top.x, top.y);
+        ctx.lineTo(chin.x, chin.y);
+        ctx.stroke();
+      } else {
+        const order = ['inner', 'upper', 'outer', 'lower'];
+        order.forEach((key, index) => {
+          const point = toPixel(points[key]);
+          if (index === 0) ctx.moveTo(point.x, point.y);
+          else ctx.lineTo(point.x, point.y);
+        });
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      ctx.setLineDash([]);
+      Object.entries(points).forEach(([key, value]) => {
+        const point = toPixel(value);
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, dragKey === key ? 12 : 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#fffdf8';
+        ctx.fill();
+        ctx.lineWidth = dragKey === key ? 5 : 3;
+        ctx.strokeStyle = accent;
+        ctx.stroke();
+        ctx.fillStyle = '#3b1f3a';
+        ctx.font = '700 13px "Space Grotesk", sans-serif';
+        ctx.fillText(key.toUpperCase(), point.x + 12, point.y - 10);
+      });
+      ctx.restore();
+    }
+
+    function draw() {
+      syncCanvasSize();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const rect = fitRect();
+
+      ctx.save();
+      ctx.fillStyle = '#efe6d8';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (sourceIsDemo || !source) {
+        drawDemo();
+      } else if (source instanceof HTMLVideoElement) {
+        ctx.translate(rect.x + rect.width, rect.y);
+        ctx.scale(-1, 1);
+        ctx.drawImage(source, 0, 0, rect.width, rect.height);
+      } else {
+        ctx.drawImage(source, rect.x, rect.y, rect.width, rect.height);
+      }
+
+      ctx.restore();
+      drawGuide();
+    }
+
+    function classifyFace(points: Points) {
+      const faceWidth = points.fR.x - points.fL.x;
+      const cheekWidth = points.cR.x - points.cL.x;
+      const jawWidth = points.jR.x - points.jL.x;
+      const length = points.chin.y - points.top.y;
+
+      if (faceWidth <= 0 || cheekWidth <= 0 || length <= 0) return 'oval';
+
+      const lengthRatio = length / cheekWidth;
+      const jawRatio = jawWidth / cheekWidth;
+      const foreheadRatio = faceWidth / cheekWidth;
+      const scores: Record<string, number> = {
+        oval: 1,
+        round: 0,
+        square: 0,
+        oblong: 0,
+        heart: 0,
+        diamond: 0,
+      };
+
+      if (lengthRatio > 1.24 && lengthRatio < 1.65 && Math.abs(foreheadRatio - jawRatio) < 0.2) scores.oval += 4;
+      if (lengthRatio < 1.2 && jawRatio > 0.76) scores.round += 4;
+      if (jawRatio > 0.88 && foreheadRatio > 0.9 && lengthRatio < 1.38) scores.square += 4;
+      if (lengthRatio >= 1.35 && Math.abs(faceWidth - jawWidth) < cheekWidth * 0.2) scores.oblong += 4;
+      if (foreheadRatio > 1.08 && jawRatio < 0.84) scores.heart += 5;
+      if (cheekWidth > faceWidth * 1.08 && cheekWidth > jawWidth * 1.12) scores.diamond += 5;
+
+      return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+    }
+
+    function classifyEye(points: Points) {
+      const inner = points.inner;
+      const outer = points.outer;
+      const upper = points.upper;
+      const lower = points.lower;
+      const width = Math.hypot(outer.x - inner.x, outer.y - inner.y);
+      const height = Math.abs(lower.y - upper.y);
+      const tilt = (outer.y - inner.y) / Math.max(0.01, width);
+
+      if (tilt > 0.055) return 'downturned';
+      if (tilt < -0.055) return 'upturned';
+      if (width / Math.max(0.01, height) < 2.7) return 'round';
+      return 'almond';
+    }
+
+    function updateResult() {
+      const key = mode === 'face' ? classifyFace(facePoints) : classifyEye(eyePoints);
+      const data = mode === 'face' ? faceResults[key] : eyeResults[key];
+      if (!data) return;
+
+      let metricsHtml = '';
+      if (mode === 'face') {
+        const cheekW = Math.max(0.01, facePoints.cR.x - facePoints.cL.x);
+        const foreW = Math.max(0.01, facePoints.fR.x - facePoints.fL.x);
+        const jawW = Math.max(0.01, facePoints.jR.x - facePoints.jL.x);
+        const len = Math.max(0.01, facePoints.chin.y - facePoints.top.y);
+        metricsHtml = `<p class="tool-hint"><strong>Measured ratios:</strong> Length/Width ${(len / cheekW).toFixed(2)}× · Forehead ${(foreW / cheekW * 100).toFixed(0)}% · Jaw ${(jawW / cheekW * 100).toFixed(0)}%</p>`;
+      }
+
+      result.innerHTML = `
+        <span class="result-card__eyebrow">${mode === 'face' ? 'Closest face shape' : 'Eye shape note'}</span>
+        <p class="result-card__title">${data.title}</p>
+        <p>${data.note}</p>
+        ${metricsHtml}
+        <ul>${data.tips.map((tip) => `<li>${tip}</li>`).join('')}</ul>
+      `;
+      result.hidden = false;
+    }
+
+    function setMode(next: 'face' | 'eye') {
+      mode = next;
+      root.querySelectorAll<HTMLButtonElement>('[data-face-mode]').forEach((button) => {
+        const active = button.dataset.faceMode === mode;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-selected', String(active));
+      });
+      faceHelp.hidden = mode !== 'face';
+      eyeHelp.hidden = mode !== 'eye';
+      modeCaption.textContent = mode === 'face' ? 'Face proportions · drag each handle' : 'One eye · drag the four handles';
+      autoButton.textContent = mode === 'face' ? 'Try automatic guide' : 'Face auto guide only';
+      draw();
+      updateResult();
+    }
+
+    function pointerPosition(event: PointerEvent) {
+      const bounds = canvas.getBoundingClientRect();
+      return {
+        x: (event.clientX - bounds.left) * (canvas.width / bounds.width),
+        y: (event.clientY - bounds.top) * (canvas.height / bounds.height),
+      };
+    }
+
+    function nearestHandle(position: Point) {
+      let nearest = '';
+      let distance = Infinity;
+      Object.entries(activePoints()).forEach(([key, point]) => {
+        const pixel = toPixel(point);
+        const current = Math.hypot(pixel.x - position.x, pixel.y - position.y);
+        if (current < distance) {
+          distance = current;
+          nearest = key;
+        }
+      });
+      return distance < 30 ? nearest : '';
+    }
+
+    function say(message: string) {
+      status.textContent = message;
+    }
+
+    function stopCamera() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      if (stream) {
+        stream.getTracks().forEach((track) => track.stop());
+        stream = null;
+      }
+      video.srcObject = null;
+      cameraButton.hidden = false;
+      captureButton.hidden = true;
+      stopButton.hidden = true;
+    }
+
+    function cameraLoop() {
+      draw();
+      if (stream && source === video) frame = requestAnimationFrame(cameraLoop);
+    }
+
+    async function startCamera() {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        say('Camera access is not available here. Try a photo upload instead.');
+        return;
+      }
+
+      try {
+        const isPortrait = window.innerHeight > window.innerWidth;
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: 'user',
+            width: { ideal: isPortrait ? 720 : 1280 },
+            height: { ideal: isPortrait ? 1280 : 720 },
+          },
+          audio: false,
+        });
+        video.srcObject = stream;
+        await video.play();
+        source = video;
+        sourceIsDemo = false;
+        placeholder.hidden = true;
+        cameraButton.hidden = true;
+        captureButton.hidden = false;
+        stopButton.hidden = false;
+        say('Camera active. Line up your face, then drag the handles; the image is never uploaded.');
+        cameraLoop();
+      } catch {
+        stopCamera();
+        say('Camera permission was denied or unavailable. You can still upload a photo.');
+      }
+    }
+
+    function captureStill() {
+      if (source !== video || !video.videoWidth) return;
+      const still = document.createElement('canvas');
+      still.width = video.videoWidth;
+      still.height = video.videoHeight;
+      const stillContext = still.getContext('2d')!;
+      stillContext.translate(still.width, 0);
+      stillContext.scale(-1, 1);
+      stillContext.drawImage(video, 0, 0);
+
+      const image = new Image();
+      image.onload = () => {
+        stopCamera();
+        source = image;
+        sourceIsDemo = false;
+        draw();
+        updateResult();
+        say('Still captured. Adjust the handles for a more precise estimate.');
+      };
+      image.src = still.toDataURL('image/jpeg', 0.92);
+    }
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      stopCamera();
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = url;
+        source = image;
+        sourceIsDemo = false;
+        placeholder.hidden = true;
+        draw();
+        updateResult();
+        say(`${file.name} loaded locally. Drag the handles onto your features.`);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        say('That image could not be opened. Try a JPG, PNG, or WebP file.');
+      };
+      image.src = url;
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-face-mode]').forEach((button) => {
+      button.addEventListener('click', () => setMode(button.dataset.faceMode as 'face' | 'eye'));
+    });
+
+    root.querySelector('#face-camera')!.addEventListener('click', startCamera);
+    captureButton.addEventListener('click', captureStill);
+    stopButton.addEventListener('click', () => {
+      stopCamera();
+      say('Camera stopped. No image was saved or sent.');
+    });
+
+    root.querySelector('#face-demo')!.addEventListener('click', () => {
+      stopCamera();
+      source = null;
+      sourceIsDemo = true;
+      placeholder.hidden = true;
+      draw();
+      updateResult();
+      say('Demo silhouette loaded. Drag the handles to see how the result changes.');
+    });
+
+    root.querySelector('#face-reset')!.addEventListener('click', () => {
+      if (mode === 'face') facePoints = clone(faceDefaults);
+      else eyePoints = clone(eyeDefaults);
+      dragKey = null;
+      draw();
+      updateResult();
+      say('Guide points reset to their starting positions.');
+    });
+
+    root.querySelector('#face-download')!.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `glamour-style-${mode}-guide.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      say('Annotated preview saved. This image stays on your device.');
+    });
+
+    autoButton.addEventListener('click', async () => {
+      if (mode !== 'face') {
+        say('Automatic face guides work in the face shape tab only.');
+        return;
+      }
+      if (!source || sourceIsDemo) {
+        say('Upload a photo or start the camera before using the automatic guide.');
+        return;
+      }
+
+      const Detector = (window as unknown as { FaceDetector?: new (options?: object) => { detect: (input: unknown) => Promise<Array<{ boundingBox: { x: number; y: number; width: number; height: number } }>> } }).FaceDetector;
+
+      if (!Detector) {
+        say('This browser does not expose automatic face detection. The manual guide is ready instead.');
+        return;
+      }
+
+      try {
+        const detector = new Detector({ fastMode: true, maxDetectedFaces: 1 });
+        const faces = await detector.detect(source);
+        if (!faces.length) {
+          say('No face was found automatically. Drag the handles manually for the best result.');
+          return;
+        }
+
+        const box = faces[0].boundingBox;
+        const { width: srcW, height: srcH } = sourceSize();
+        const mirrored = source === video;
+        const nx = (value: number) => {
+          const normal = clamp(value / srcW, 0.02, 0.98);
+          return mirrored ? 1 - normal : normal;
+        };
+        const ny = (value: number) => clamp(value / srcH, 0.02, 0.98);
+        const bx = box.x;
+        const by = box.y;
+        const bw = box.width;
+        const bh = box.height;
+
+        facePoints = {
+          top: { x: nx(bx + bw / 2), y: ny(by + bh * 0.02) },
+          fL: { x: nx(bx + bw * 0.22), y: ny(by + bh * 0.3) },
+          fR: { x: nx(bx + bw * 0.78), y: ny(by + bh * 0.3) },
+          cL: { x: nx(bx + bw * 0.13), y: ny(by + bh * 0.52) },
+          cR: { x: nx(bx + bw * 0.87), y: ny(by + bh * 0.52) },
+          jL: { x: nx(bx + bw * 0.25), y: ny(by + bh * 0.78) },
+          jR: { x: nx(bx + bw * 0.75), y: ny(by + bh * 0.78) },
+          chin: { x: nx(bx + bw / 2), y: ny(by + bh * 0.97) },
+        };
+        draw();
+        updateResult();
+        say('Automatic guide placed. Fine-tune any handle for a closer match.');
+      } catch {
+        say('Automatic guide failed on this image. Manual drag still works perfectly.');
+      }
+    });
+
+    canvas.addEventListener('pointerdown', (event) => {
+      const key = nearestHandle(pointerPosition(event));
+      if (key) {
+        dragKey = key;
+        canvas.setPointerCapture(event.pointerId);
+        draw();
+      }
+    });
+
+    canvas.addEventListener('pointermove', (event) => {
+      if (!dragKey) return;
+      const position = pointerPosition(event);
+      const rect = fitRect();
+      activePoints()[dragKey] = {
+        x: clamp((position.x - rect.x) / rect.width, 0.02, 0.98),
+        y: clamp((position.y - rect.y) / rect.height, 0.02, 0.98),
+      };
+      draw();
+      updateResult();
+    });
+
+    canvas.addEventListener('pointerup', (event) => {
+      dragKey = null;
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+      draw();
+    });
+
+    window.addEventListener('pagehide', stopCamera);
+    window.addEventListener('resize', () => {
+      if (sourceIsDemo || !source) draw();
+    });
+
+    draw();
+    updateResult();
+  }
+</script>
+
+<style>
+  .face-tabs {
+    position: relative;
+    z-index: 1;
+  }
+
+  .face-tab.is-active {
+    color: #fff;
+    background: var(--plum);
+    border-color: var(--plum);
+  }
+
+  .face-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: 1.1rem;
+  }
+
+  .face-controls {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+  }
+
+  .upload-label {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .upload-label input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .guide-help {
+    padding: 0.9rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+    background: rgba(205, 185, 230, 0.14);
+  }
+
+  .guide-help p {
+    margin: 0 0 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .guide-help ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.15rem 0.8rem;
+    margin: 0;
+    padding-left: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+  }
+
+  .face-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(59, 31, 58, 0.26);
+    border-radius: 18px;
+    background: var(--paper-3);
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .canvas-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.35rem;
+    padding: 2rem;
+    color: var(--plum);
+    text-align: center;
+    background: rgba(247, 242, 232, 0.76);
+    backdrop-filter: blur(3px);
+  }
+
+  .canvas-placeholder__mark {
+    color: var(--coral);
+    font-size: 2.5rem;
+  }
+
+  .canvas-placeholder strong {
+    font-family: var(--display);
+    font-size: 1.5rem;
+  }
+
+  .canvas-placeholder span:last-child {
+    max-width: 28ch;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+
+  .stage-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
+    color: var(--ink-soft);
+    font-family: var(--ui);
+    font-size: 0.67rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .result-card ul {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    .face-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .guide-help ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

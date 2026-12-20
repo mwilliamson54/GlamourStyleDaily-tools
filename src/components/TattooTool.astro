@@ -1,0 +1,798 @@
+---
+const styles = [
+  { id: 'script', name: 'Cursive', sample: 'Ag' },
+  { id: 'calligraphy', name: 'Calligraphy', sample: 'Lv' },
+  { id: 'blackletter', name: 'Old English', sample: 'Rb' },
+  { id: 'typewriter', name: 'Typewriter', sample: '24' },
+  { id: 'graffiti', name: 'Graffiti', sample: 'Ww' },
+  { id: 'fine', name: 'Fine line', sample: 'Mm' },
+  { id: 'handwriting', name: 'Handwriting', sample: 'Ab' },
+  { id: 'serif', name: 'Classic serif', sample: 'Rx' },
+];
+
+const placements = [
+  { id: 'flat', name: 'Studio flat', note: 'Full scale · clean proof' },
+  { id: 'wrist', name: 'Wrist', note: 'Compact · 3.5–5 cm wide' },
+  { id: 'forearm', name: 'Forearm', note: 'Balanced · 8–14 cm wide' },
+  { id: 'collarbone', name: 'Collarbone', note: 'Flowing · 7–12 cm wide' },
+  { id: 'shoulder', name: 'Shoulder', note: 'Open · 9–15 cm wide' },
+];
+
+const colors = [
+  { value: '#201821', label: 'Ink black' },
+  { value: '#5b3346', label: 'Plum ink' },
+  { value: '#c64232', label: 'Coral ink' },
+  { value: '#f7f2e8', label: 'Soft cream' },
+];
+
+const backgrounds = [
+  { value: '#f4ead8', label: 'Warm paper' },
+  { value: '#e7c7ae', label: 'Light skin tone study' },
+  { value: '#a86f52', label: 'Medium skin tone study' },
+  { value: '#6a3f33', label: 'Deep skin tone study' },
+  { value: '#2b172c', label: 'Night plum' },
+];
+---
+
+<section class="tattoo-tool tool-card" aria-labelledby="tattoo-tool-heading">
+  <div class="tool-head">
+    <span class="tool-kicker">Live tool · Type studio</span>
+    <h2 id="tattoo-tool-heading">Try your words in real tattoo lettering</h2>
+    <p>
+      Type a name, date, number, or short phrase. Compare styles, scale, spacing, and contrast,
+      then download a reference image for your artist.
+    </p>
+  </div>
+
+  <div class="tattoo-grid">
+    <div class="panel tattoo-controls">
+      <div class="field">
+        <label class="control-label" for="tat-text">Your text</label>
+        <input
+          class="text-input"
+          id="tat-text"
+          type="text"
+          maxlength="42"
+          value="Forever"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type a name, date, or short phrase"
+        />
+      </div>
+
+      <div class="field">
+        <span class="control-label">Lettering style</span>
+        <div class="style-grid" role="group" aria-label="Lettering style">
+          {styles.map((style) => (
+            <button class="style-card" type="button" data-style={style.id} aria-pressed="false">
+              <span class="style-card__sample">{style.sample}</span>
+              <span class="style-card__name">{style.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="field range-line">
+        <div class="range-line__top">
+          <label class="control-label" for="tat-size">Size</label>
+          <output id="tat-size-out" for="tat-size">78 px</output>
+        </div>
+        <input id="tat-size" type="range" min="34" max="140" value="78" />
+      </div>
+
+      <div class="field range-line">
+        <div class="range-line__top">
+          <label class="control-label" for="tat-tracking">Letter spacing</label>
+          <output id="tat-tracking-out" for="tat-tracking">2 px</output>
+        </div>
+        <input id="tat-tracking" type="range" min="-2" max="16" value="2" />
+      </div>
+
+      <div class="field">
+        <span class="control-label">Ink colour</span>
+        <div class="swatch-row" role="group" aria-label="Ink colour">
+          {colors.map((color) => (
+            <button
+              class="swatch"
+              type="button"
+              data-color={color.value}
+              aria-label={color.label}
+              title={color.label}
+              aria-pressed="false"
+              style={`--swatch:${color.value}`}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="control-label">Preview background</span>
+        <div class="swatch-row swatch-row--bg" role="group" aria-label="Preview background">
+          {backgrounds.map((bg) => (
+            <button
+              class="swatch swatch--bg"
+              type="button"
+              data-bg={bg.value}
+              aria-label={bg.label}
+              title={bg.label}
+              aria-pressed="false"
+              style={`--swatch:${bg.value}`}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="control-label">Placement preview</span>
+        <div class="button-row" role="group" aria-label="Placement preview">
+          {placements.map((place) => (
+            <button
+              class="btn btn--small tat-place-btn"
+              type="button"
+              data-place={place.id}
+              aria-pressed="false"
+            >
+              {place.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <label class="toggle" for="tat-vertical">
+        <input id="tat-vertical" type="checkbox" />
+        Vertical layout
+      </label>
+
+      <details class="roman-helper">
+        <summary>Roman numeral date helper</summary>
+        <p>Convert a date into Roman numerals for a clean date tattoo.</p>
+        <div class="roman-row">
+          <input class="text-input" id="tat-date" type="date" aria-label="Date to convert" />
+          <button class="btn btn--small" id="tat-roman" type="button">Use date</button>
+        </div>
+        <output id="tat-roman-out" aria-live="polite"></output>
+      </details>
+
+      <div class="button-row tattoo-actions">
+        <button class="btn btn--primary" id="tat-download" type="button">Download PNG</button>
+        <button class="btn" id="tat-copy" type="button">Copy text</button>
+        <button class="btn" id="tat-share" type="button">Copy share link</button>
+        <button class="btn" id="tat-reset" type="button">Reset</button>
+      </div>
+      <p class="status" id="tat-status" role="status" aria-live="polite">Preview ready — edit the text to begin.</p>
+    </div>
+
+    <div class="tattoo-preview-panel">
+      <div class="preview-label">
+        <span>On-screen proof</span>
+        <span id="tat-style-name">Cursive</span>
+      </div>
+      <div
+        class="tat-preview"
+        id="tat-preview"
+        data-style="script"
+        data-place="flat"
+        tabindex="0"
+        aria-label="Live tattoo lettering preview"
+      >
+        <span class="tat-preview__place-tag" id="tat-place-tag" hidden></span>
+        <span class="tat-preview__text" id="tat-preview-text">Forever</span>
+      </div>
+      <div class="preview-caption">
+        <span>Screen preview only · bring a reference, not a finished stencil</span>
+        <span id="tat-dimensions">78 px · 2 px tracking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const rootElement = document.querySelector('.tattoo-tool');
+
+  if (rootElement) {
+    const root = rootElement;
+    const fonts = {
+      script: '"Great Vibes", cursive',
+      calligraphy: '"Italianno", cursive',
+      blackletter: '"Pirata One", cursive',
+      typewriter: '"Special Elite", monospace',
+      graffiti: '"Permanent Marker", cursive',
+      fine: '"Cormorant Garamond", Georgia, serif',
+      handwriting: '"Caveat", cursive',
+      serif: '"Fraunces", Georgia, serif',
+    };
+
+    const styleNames = {
+      script: 'Cursive',
+      calligraphy: 'Calligraphy',
+      blackletter: 'Old English',
+      typewriter: 'Typewriter',
+      graffiti: 'Graffiti',
+      fine: 'Fine line',
+      handwriting: 'Handwriting',
+      serif: 'Classic serif',
+    };
+
+    const placeLabels: Record<string, string> = {
+      flat: '',
+      wrist: 'Wrist study · 3.5–5 cm scale',
+      forearm: 'Forearm study · 8–14 cm scale',
+      collarbone: 'Collarbone study · 7–12 cm scale',
+      shoulder: 'Shoulder study · 9–15 cm scale',
+    };
+
+    type StyleId = keyof typeof fonts;
+    type PlaceId = 'flat' | 'wrist' | 'forearm' | 'collarbone' | 'shoulder';
+
+    interface ToolState {
+      text: string;
+      style: StyleId;
+      size: number;
+      tracking: number;
+      color: string;
+      bg: string;
+      vertical: boolean;
+      place: PlaceId;
+    }
+
+    const defaults: ToolState = {
+      text: 'Forever',
+      style: 'script',
+      size: 78,
+      tracking: 2,
+      color: '#201821',
+      bg: '#f4ead8',
+      vertical: false,
+      place: 'flat',
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const state: ToolState = { ...defaults };
+
+    if (params.has('text')) state.text = params.get('text')!.slice(0, 42);
+    const styleParam = params.get('style');
+    if (styleParam && styleParam in fonts) state.style = styleParam as StyleId;
+    if (params.has('size')) state.size = clamp(Number(params.get('size')) || defaults.size, 34, 140);
+    if (params.has('tracking')) state.tracking = clamp(Number(params.get('tracking')) || 0, -2, 16);
+    if (params.has('color')) state.color = params.get('color')!;
+    if (params.has('bg')) state.bg = params.get('bg')!;
+    if (params.get('vertical') === '1') state.vertical = true;
+    const placeParam = params.get('place');
+    if (placeParam && placeParam in placeLabels) state.place = placeParam as PlaceId;
+
+    const textInput = root.querySelector('#tat-text') as HTMLInputElement;
+    const sizeInput = root.querySelector('#tat-size') as HTMLInputElement;
+    const trackingInput = root.querySelector('#tat-tracking') as HTMLInputElement;
+    const verticalInput = root.querySelector('#tat-vertical') as HTMLInputElement;
+    const preview = root.querySelector('#tat-preview') as HTMLElement;
+    const previewText = root.querySelector('#tat-preview-text') as HTMLElement;
+    const placeTag = root.querySelector('#tat-place-tag') as HTMLElement;
+    const styleName = root.querySelector('#tat-style-name') as HTMLElement;
+    const sizeOut = root.querySelector('#tat-size-out') as HTMLOutputElement;
+    const trackingOut = root.querySelector('#tat-tracking-out') as HTMLOutputElement;
+    const dimensions = root.querySelector('#tat-dimensions') as HTMLElement;
+    const status = root.querySelector('#tat-status') as HTMLElement;
+    const dateInput = root.querySelector('#tat-date') as HTMLInputElement;
+    const romanOut = root.querySelector('#tat-roman-out') as HTMLOutputElement;
+
+    function clamp(value: number, min: number, max: number) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function setValue() {
+      textInput.value = state.text;
+      sizeInput.value = String(state.size);
+      trackingInput.value = String(state.tracking);
+      verticalInput.checked = state.vertical;
+    }
+
+    function render() {
+      previewText.textContent = state.text || ' ';
+      preview.dataset.style = state.style;
+      preview.dataset.place = state.place;
+      previewText.style.fontFamily = fonts[state.style];
+      previewText.style.fontSize = `${state.size}px`;
+      previewText.style.letterSpacing = `${state.tracking}px`;
+      previewText.style.color = state.color;
+      preview.style.backgroundColor = state.bg;
+      preview.classList.toggle('is-vertical', state.vertical);
+      const tagText = placeLabels[state.place] || '';
+      placeTag.textContent = tagText;
+      placeTag.hidden = !tagText;
+      styleName.textContent = styleNames[state.style];
+      sizeOut.value = `${state.size} px`;
+      trackingOut.value = `${state.tracking} px`;
+      dimensions.textContent = `${state.size} px · ${state.tracking} px tracking`;
+
+      root.querySelectorAll<HTMLButtonElement>('[data-style]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.style === state.style));
+      });
+      root.querySelectorAll<HTMLButtonElement>('[data-color]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.color === state.color));
+      });
+      root.querySelectorAll<HTMLButtonElement>('[data-bg]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.bg === state.bg));
+      });
+      root.querySelectorAll<HTMLButtonElement>('[data-place]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.place === state.place));
+      });
+    }
+
+    function say(message: string) {
+      status.textContent = message;
+    }
+
+    async function flash(button: HTMLButtonElement, message: string) {
+      const original = button.textContent || '';
+      button.textContent = message;
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 1400);
+    }
+
+    async function writeClipboard(value: string) {
+      if (!navigator.clipboard?.writeText) return false;
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function updateUrl() {
+      const next = new URLSearchParams({
+        text: state.text,
+        style: state.style,
+        size: String(state.size),
+        tracking: String(state.tracking),
+        color: state.color,
+        bg: state.bg,
+        vertical: state.vertical ? '1' : '0',
+        place: state.place,
+      });
+      window.history.replaceState(null, '', `${window.location.pathname}?${next.toString()}`);
+    }
+
+    function romanize(value: number) {
+      const table: Array<[number, string]> = [
+        [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
+        [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I'],
+      ];
+      let remaining = Math.max(1, Math.round(value));
+      let output = '';
+      for (const [amount, symbol] of table) {
+        while (remaining >= amount) {
+          output += symbol;
+          remaining -= amount;
+        }
+      }
+      return output;
+    }
+
+    textInput.addEventListener('input', () => {
+      state.text = textInput.value;
+      render();
+    });
+
+    sizeInput.addEventListener('input', () => {
+      state.size = Number(sizeInput.value);
+      render();
+    });
+
+    trackingInput.addEventListener('input', () => {
+      state.tracking = Number(trackingInput.value);
+      render();
+    });
+
+    verticalInput.addEventListener('change', () => {
+      state.vertical = verticalInput.checked;
+      render();
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-style]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.style = button.dataset.style as StyleId;
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-color]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.color = button.dataset.color!;
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-bg]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.bg = button.dataset.bg!;
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-place]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.place = button.dataset.place as PlaceId;
+        render();
+        say(state.place === 'flat' ? 'Studio flat preview selected.' : `Showing ${state.place} placement scale study.`);
+      });
+    });
+
+    root.querySelector('#tat-roman')!.addEventListener('click', () => {
+      if (!dateInput.value) {
+        romanOut.textContent = 'Choose a date first.';
+        return;
+      }
+      const [year, month, day] = dateInput.value.split('-').map(Number);
+      const converted = `${romanize(day)}.${romanize(month)}.${romanize(year)}`;
+      romanOut.textContent = converted;
+      state.text = converted;
+      setValue();
+      render();
+      say(`Roman date added: ${converted}`);
+    });
+
+    root.querySelector('#tat-copy')!.addEventListener('click', async (event) => {
+      const ok = await writeClipboard(state.text);
+      await flash(event.currentTarget as HTMLButtonElement, ok ? 'Copied!' : 'Select text');
+      say(ok ? 'Text copied to your clipboard.' : 'Copy was blocked; select the text manually.');
+    });
+
+    root.querySelector('#tat-share')!.addEventListener('click', async (event) => {
+      updateUrl();
+      const ok = await writeClipboard(window.location.href);
+      await flash(event.currentTarget as HTMLButtonElement, ok ? 'Link copied!' : 'Link ready');
+      say(ok ? 'Share link copied. Your settings are saved in the URL.' : 'The share link is in the address bar.');
+    });
+
+    root.querySelector('#tat-reset')!.addEventListener('click', () => {
+      state.text = defaults.text;
+      state.style = defaults.style;
+      state.size = defaults.size;
+      state.tracking = defaults.tracking;
+      state.color = defaults.color;
+      state.bg = defaults.bg;
+      state.vertical = defaults.vertical;
+      state.place = defaults.place;
+      setValue();
+      render();
+      window.history.replaceState(null, '', window.location.pathname);
+      say('Reset to the original specimen.');
+    });
+
+    root.querySelector('#tat-download')!.addEventListener('click', async (event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      button.disabled = true;
+      button.textContent = 'Rendering…';
+      say('Preparing your PNG. Web fonts may take a moment to load.');
+
+      try {
+        await document.fonts.ready;
+        const family = fonts[state.style];
+        const font = `${state.size}px ${family}`;
+        const measureCanvas = document.createElement('canvas');
+        const measureContext = measureCanvas.getContext('2d')!;
+        measureContext.font = font;
+
+        const padding = 72;
+        const chars = [...(state.text || ' ')];
+        const tracking = state.vertical ? 0 : state.tracking;
+
+        let width: number;
+        let height: number;
+
+        if (state.vertical) {
+          const step = state.size * 1.08;
+          width = Math.max(260, state.size * 2.4 + padding * 2);
+          height = Math.max(300, chars.length * step + padding * 2);
+        } else {
+          const measured = measureContext.measureText(state.text || ' ').width + Math.max(0, chars.length - 1) * tracking;
+          width = Math.max(560, measured + padding * 2);
+          height = Math.max(250, state.size * 1.9 + padding * 2);
+        }
+
+        const scale = 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(width * scale);
+        canvas.height = Math.ceil(height * scale);
+        const ctx = canvas.getContext('2d')!;
+        ctx.scale(scale, scale);
+        ctx.fillStyle = state.bg;
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = state.color;
+        ctx.font = font;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if ('letterSpacing' in ctx) {
+          (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${tracking}px`;
+        }
+
+        if (state.vertical) {
+          const step = state.size * 1.08;
+          chars.forEach((char, index) => {
+            ctx.fillText(char, width / 2, padding + step * (index + 0.5));
+          });
+        } else {
+          ctx.fillText(state.text || ' ', width / 2, height / 2);
+        }
+
+        const link = document.createElement('a');
+        link.download = `glamour-style-${state.style}-preview.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        say('PNG downloaded. Your artist can redraw it for skin and placement.');
+      } catch {
+        say('Download failed. Try a different browser or take a screenshot instead.');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Download PNG';
+      }
+    });
+
+    setValue();
+    render();
+  }
+</script>
+
+<style>
+  .tattoo-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 1.1rem;
+  }
+
+  .tattoo-controls {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .field + .field {
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line);
+  }
+
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .style-card {
+    display: grid;
+    gap: 0.15rem;
+    align-items: center;
+    justify-items: center;
+    min-height: 76px;
+    padding: 0.55rem 0.3rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .style-card:hover {
+    border-color: var(--coral);
+    transform: translateY(-2px);
+  }
+
+  .style-card[aria-pressed='true'] {
+    color: #fff;
+    background: var(--plum);
+    border-color: var(--plum);
+  }
+
+  .style-card__sample {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .style-card__name {
+    font-family: var(--ui);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .style-card[data-style='script'] .style-card__sample { font-family: 'Great Vibes', cursive; }
+  .style-card[data-style='calligraphy'] .style-card__sample { font-family: 'Italianno', cursive; font-size: 2.1rem; }
+  .style-card[data-style='blackletter'] .style-card__sample { font-family: 'Pirata One', cursive; }
+  .style-card[data-style='typewriter'] .style-card__sample { font-family: 'Special Elite', monospace; }
+  .style-card[data-style='graffiti'] .style-card__sample { font-family: 'Permanent Marker', cursive; }
+  .style-card[data-style='fine'] .style-card__sample { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .style-card[data-style='handwriting'] .style-card__sample { font-family: 'Caveat', cursive; font-size: 2rem; }
+  .style-card[data-style='serif'] .style-card__sample { font-family: 'Fraunces', Georgia, serif; font-weight: 700; }
+
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .swatch {
+    width: 34px;
+    height: 34px;
+    background: var(--swatch);
+    border: 2px solid var(--paper-2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+
+  .swatch[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--coral);
+  }
+
+  .swatch--bg {
+    border-radius: 9px;
+  }
+
+  .roman-helper {
+    padding: 0.8rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+    background: rgba(242, 193, 78, 0.12);
+  }
+
+  .roman-helper summary {
+    color: var(--plum);
+    font-family: var(--ui);
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .roman-helper p {
+    margin: 0.6rem 0;
+    font-size: 0.84rem;
+  }
+
+  .roman-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .roman-row .btn {
+    flex-shrink: 0;
+  }
+
+  .roman-helper output {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--coral-dark);
+    font-family: var(--ui);
+    font-size: 0.9rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .tattoo-preview-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(59, 31, 58, 0.28);
+    border-radius: var(--radius);
+    background: var(--paper-3);
+    box-shadow: inset 0 0 0 8px rgba(255, 253, 248, 0.45);
+  }
+
+  .preview-label,
+  .preview-caption {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    color: var(--plum);
+    font-family: var(--ui);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    background: rgba(255, 253, 248, 0.72);
+  }
+
+  .preview-caption {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+
+  .tat-preview {
+    position: relative;
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-height: 420px;
+    padding: 2rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+    transition: font-size 120ms ease, letter-spacing 120ms ease, color 120ms ease, background-color 120ms ease;
+  }
+
+  .tat-preview__place-tag {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.3rem 0.65rem;
+    color: var(--plum);
+    font-family: var(--ui);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255, 253, 248, 0.86);
+    border: 1px solid rgba(59, 31, 58, 0.16);
+    border-radius: 999px;
+  }
+
+  .tat-preview[data-place='wrist'] .tat-preview__text {
+    transform: scale(0.72);
+    padding: 0.85rem 1.4rem;
+    border: 1px dashed rgba(59, 31, 58, 0.25);
+    border-radius: 999px;
+  }
+
+  .tat-preview[data-place='forearm'] .tat-preview__text {
+    transform: scale(0.92);
+    padding: 1.2rem 2rem;
+    border: 1px dashed rgba(59, 31, 58, 0.22);
+    border-radius: 28px;
+  }
+
+  .tat-preview[data-place='collarbone'] .tat-preview__text {
+    transform: scale(0.84) rotate(-4deg);
+    padding: 0.9rem 1.8rem;
+    border-bottom: 1px dashed rgba(59, 31, 58, 0.24);
+  }
+
+  .tat-preview[data-place='shoulder'] .tat-preview__text {
+    transform: scale(1);
+    padding: 1.4rem 1.6rem;
+    border: 1px dashed rgba(59, 31, 58, 0.22);
+    border-radius: 50%;
+  }
+
+  .tat-preview.is-vertical .tat-preview__text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 0 !important;
+  }
+
+  .tat-preview[data-style='script'] .tat-preview__text { font-family: 'Great Vibes', cursive; font-weight: 400; }
+  .tat-preview[data-style='calligraphy'] .tat-preview__text { font-family: 'Italianno', cursive; font-weight: 400; }
+  .tat-preview[data-style='blackletter'] .tat-preview__text { font-family: 'Pirata One', cursive; font-weight: 400; }
+  .tat-preview[data-style='typewriter'] .tat-preview__text { font-family: 'Special Elite', monospace; font-weight: 400; }
+  .tat-preview[data-style='graffiti'] .tat-preview__text { font-family: 'Permanent Marker', cursive; font-weight: 400; }
+  .tat-preview[data-style='fine'] .tat-preview__text { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+  .tat-preview[data-style='handwriting'] .tat-preview__text { font-family: 'Caveat', cursive; font-weight: 700; }
+  .tat-preview[data-style='serif'] .tat-preview__text { font-family: 'Fraunces', Georgia, serif; font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .tattoo-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tat-preview {
+      min-height: 320px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .style-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .roman-row {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+</style>

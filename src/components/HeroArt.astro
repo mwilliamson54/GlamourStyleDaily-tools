@@ -1,0 +1,214 @@
+---
+// Pure CSS editorial artwork — no image files, no external assets.
+---
+
+<div class="hero-art" aria-hidden="true">
+  <div class="hero-art__halo"></div>
+
+  <div class="hero-art__card hero-art__card--type">
+    <span class="hero-art__label">Type specimen no. 01</span>
+    <strong>Aa</strong>
+    <span>Forever &amp; always</span>
+  </div>
+
+  <div class="hero-art__card hero-art__card--face">
+    <span class="hero-art__label">Shape study</span>
+    <div class="hero-art__face">
+      <i class="hero-art__eye hero-art__eye--left"></i>
+      <i class="hero-art__eye hero-art__eye--right"></i>
+      <i class="hero-art__mouth"></i>
+    </div>
+    <span>oval · soft · balanced</span>
+  </div>
+
+  <div class="hero-art__card hero-art__card--denim">
+    <span class="hero-art__label">Fit note</span>
+    <strong>28 × 32</strong>
+    <span>waist · inseam</span>
+  </div>
+
+  <div class="hero-art__thread"></div>
+  <div class="hero-art__spark hero-art__spark--one">✦</div>
+  <div class="hero-art__spark hero-art__spark--two">✳</div>
+</div>
+
+<style>
+  .hero-art {
+    position: relative;
+    min-height: 420px;
+    isolation: isolate;
+  }
+
+  .hero-art__halo {
+    position: absolute;
+    inset: 8% 4% 4% 8%;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(242, 193, 78, 0.72), transparent 45%),
+      radial-gradient(circle at 74% 68%, rgba(205, 185, 230, 0.8), transparent 48%),
+      linear-gradient(150deg, var(--plum), var(--plum-deep));
+    border-radius: 46% 54% 40% 60% / 55% 42% 58% 45%;
+    transform: rotate(-4deg);
+  }
+
+  .hero-art__halo::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px dashed rgba(255, 253, 248, 0.35);
+    border-radius: inherit;
+  }
+
+  .hero-art__card {
+    position: absolute;
+    display: grid;
+    gap: 0.3rem;
+    align-content: center;
+    min-width: 190px;
+    padding: 1rem 1.1rem;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid rgba(32, 24, 33, 0.18);
+    border-radius: 18px;
+    box-shadow: 0 18px 38px rgba(20, 10, 22, 0.24);
+  }
+
+  .hero-art__card span:last-child {
+    color: var(--ink-soft);
+    font-family: var(--ui);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-art__label {
+    color: var(--coral-dark);
+    font-family: var(--ui);
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .hero-art__card--type {
+    top: 2%;
+    left: 0;
+    transform: rotate(-7deg);
+  }
+
+  .hero-art__card--type strong {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.6rem;
+    font-weight: 400;
+    line-height: 0.9;
+    color: var(--plum);
+  }
+
+  .hero-art__card--face {
+    top: 24%;
+    right: -2%;
+    min-width: 205px;
+    transform: rotate(5deg);
+  }
+
+  .hero-art__face {
+    position: relative;
+    width: 78px;
+    height: 105px;
+    margin: 0.15rem auto;
+    background: linear-gradient(155deg, var(--lilac), #f3d8c6);
+    border-radius: 48% 48% 44% 44% / 55% 55% 42% 42%;
+    box-shadow: inset 0 -12px 22px rgba(59, 31, 58, 0.12);
+  }
+
+  .hero-art__eye {
+    position: absolute;
+    top: 43px;
+    width: 13px;
+    height: 5px;
+    background: var(--plum);
+    border-radius: 50%;
+  }
+
+  .hero-art__eye--left {
+    left: 19px;
+  }
+
+  .hero-art__eye--right {
+    right: 19px;
+  }
+
+  .hero-art__mouth {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    width: 22px;
+    height: 10px;
+    border-bottom: 2px solid var(--coral-dark);
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-50%);
+  }
+
+  .hero-art__card--denim {
+    bottom: 3%;
+    left: 8%;
+    transform: rotate(3deg);
+    background: repeating-linear-gradient(0deg, #dbe4ee 0 5px, #d2dde9 5px 10px);
+  }
+
+  .hero-art__card--denim strong {
+    font-family: var(--ui);
+    font-size: 2rem;
+    letter-spacing: -0.05em;
+  }
+
+  .hero-art__thread {
+    position: absolute;
+    top: 46%;
+    left: 16%;
+    z-index: -1;
+    width: 62%;
+    height: 120px;
+    border-top: 3px dashed var(--gold);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+  }
+
+  .hero-art__spark {
+    position: absolute;
+    color: var(--gold);
+    font-size: 2rem;
+    text-shadow: 0 3px 0 rgba(59, 31, 58, 0.25);
+  }
+
+  .hero-art__spark--one {
+    top: 12%;
+    right: 18%;
+  }
+
+  .hero-art__spark--two {
+    bottom: 18%;
+    right: 4%;
+    color: var(--coral);
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 720px) {
+    .hero-art {
+      min-height: 340px;
+    }
+
+    .hero-art__card {
+      min-width: 160px;
+      padding: 0.8rem;
+    }
+
+    .hero-art__card--type strong {
+      font-size: 2.8rem;
+    }
+
+    .hero-art__card--face {
+      right: -1%;
+    }
+  }
+</style>

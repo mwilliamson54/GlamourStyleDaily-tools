@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import studioImg from '../assets/images/studio-about.jpg';
+
+const title = "Contact Glamour Style Daily";
+const description = "Contact Glamour Style Daily with questions, tool bug reports, feature requests, or editorial corrections for our free style and beauty tools.";
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glamourstyledaily.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://glamourstyledaily.com/contact/' },
+    ],
+  },
+  {
+    '@type': 'ContactPage',
+    '@id': 'https://glamourstyledaily.com/contact/#webpage',
+    url: 'https://glamourstyledaily.com/contact/',
+    name: title,
+    description,
+    mainEntity: {
+      '@type': 'Organization',
+      '@id': 'https://glamourstyledaily.com/#organization',
+      email: 'glamourstyledaily@gmail.com',
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How long does it take to get a reply from Glamour Style Daily?',
+        acceptedAnswer: { '@type': 'Answer', text: 'We review messages regularly and aim to respond within 2 to 3 business days when a reply is needed.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I request a new tattoo font or sizing feature?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Yes. Send us the style name, sizing system, or feature idea via the contact form or email and we will consider it for future updates.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do you offer personal styling consultations or custom tattoo stencils?',
+        acceptedAnswer: { '@type': 'Answer', text: 'No. Our tools are self-serve browser utilities for style inspiration. For custom stencils or personal fittings, please consult a local tattoo artist or tailor.' },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} pageClass="info-page" schema={schema}>
+<nav aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+<li>Contact</li>
+</ol>
+</nav>
+
+<article class="article">
+<h1>Contact Us</h1>
+<p>Have a question, feedback, a bug report, or a correction to suggest? We would genuinely like to hear from you. Glamour Style Daily is built for real people making everyday style choices, and reader feedback is the fastest way we improve our tools.</p>
+<p>You can send us a message using the form below, or email us directly at <a href="mailto:glamourstyledaily@gmail.com">glamourstyledaily@gmail.com</a>.</p>
+
+<section class="contact-form-card" aria-labelledby="contact-form-heading">
+  <span class="tool-kicker">Direct message</span>
+  <h2 id="contact-form-heading" style="margin-top: 0.75rem;">Send a note to our studio</h2>
+  <p>We only use the details you enter below to read and reply to your message. No mailing lists, no marketing spam.</p>
+
+  <form id="contact-form" class="contact-form-grid" novalidate>
+    <div>
+      <label class="control-label" for="c-name">Your name</label>
+      <input class="text-input" id="c-name" name="name" type="text" required maxlength="80" placeholder="Alex Rivera" />
+    </div>
+    <div>
+      <label class="control-label" for="c-email">Email address</label>
+      <input class="text-input" id="c-email" name="email" type="email" required maxlength="120" placeholder="you@example.com" />
+    </div>
+    <div class="contact-form-full">
+      <label class="control-label" for="c-topic">Topic</label>
+      <select class="select-input" id="c-topic" name="topic">
+        <option value="tool-bug">Tool bug or technical issue</option>
+        <option value="feature-request">New font, sizing, or feature idea</option>
+        <option value="editorial">Editorial correction or feedback</option>
+        <option value="privacy">Privacy or terms question</option>
+        <option value="general">General hello</option>
+      </select>
+    </div>
+    <div class="contact-form-full">
+      <label class="control-label" for="c-message">Message</label>
+      <textarea class="text-input" id="c-message" name="message" required maxlength="2000" placeholder="Tell us which tool or page you were using and what we can help with..."></textarea>
+    </div>
+    <div class="contact-form-full button-row">
+      <button class="btn btn--primary" id="c-submit" type="submit">Send message</button>
+      <a class="btn" href="mailto:glamourstyledaily@gmail.com">Open email app instead</a>
+    </div>
+    <p class="status contact-form-full" id="c-status" role="status" aria-live="polite">
+      Ready when you are. Messages are routed securely through our Cloudflare Pages endpoint.
+    </p>
+  </form>
+</section>
+
+<figure class="editorial-figure">
+  <Image src={studioImg} alt="Warm studio desk with notebook, gold pen, fabric swatches, and glasses" width={1180} height={664} />
+  <figcaption>Every bug report and editorial suggestion helps keep our browser tools accurate and easy to use.</figcaption>
+</figure>
+
+<h2>What you can contact us about</h2>
+<p>We welcome messages across every part of the site. Here are the most common reasons readers reach out to us, along with the details that help us act quickly on your note:</p>
+
+<h3>1. Reporting a technical issue with a tool</h3>
+<p>If something in the <a href="/tattoo-font-generator/">Tattoo Font Generator</a>, <a href="/face-shape-detector/">Face Shape Detector</a>, <a href="/kibbe-body-type-test/">Kibbe Body Type Test</a>, or <a href="/jean-size-calculator/">Jean Size Calculator</a> does not behave as expected, we want to fix it right away. Helpful details to include are:</p>
+<ul>
+<li><strong>The device and browser you were using:</strong> For example, iPhone Safari, Android Chrome, Windows Edge, or macOS Firefox.</li>
+<li><strong>What you expected to happen versus what actually happened:</strong> For example, whether a PNG download failed, a camera permission prompt did not appear, or a slider felt jumpy on touch screens.</li>
+<li><strong>Any inputs that triggered the issue:</strong> For example, a specific date in the Roman numeral helper, an unusual measurement unit switch, or a very long phrase in the tattoo preview.</li>
+</ul>
+
+<h3>2. Suggesting a new lettering style, placement, or sizing chart</h3>
+<p>Our tools grow based on what readers actually need. If you are looking for a specific tattoo lettering vibe—such as minimal monoline script, Chicano-inspired blackletter, or clean architectural sans-serif—let us know. Likewise, if you shop in a specific regional denim sizing system (such as Australian, Japanese, or Italian sizing) or want additional body-proportion notes in the Kibbe guide, your suggestion helps us prioritize what to build next.</p>
+
+<h3>3. Editorial corrections and style guide updates</h3>
+<p>We hold our written guides to the standards outlined in our <a href="/editorial-policy/">Editorial Policy</a>. If you spot a typo, an unclear explanation, a broken link, or a sizing nuance that could be explained more accurately, please send us the page URL and your suggested improvement. We review correction requests carefully and update pages when needed.</p>
+
+<h3>4. Privacy, cookies, and terms questions</h3>
+<p>Because our tools run in the browser, we collect as little data as possible. Still, if you have a question about how on-device image processing works in the Face Shape Detector, how Cloudflare Pages handles standard server logs, or anything covered in our <a href="/privacy/">Privacy Policy</a>, <a href="/cookies/">Cookie Policy</a>, or <a href="/terms/">Terms of Use</a>, we are happy to clarify.</p>
+
+<h2>What we cannot provide via email</h2>
+<p>To keep expectations clear and honest, there are a few requests we are unable to fulfill directly:</p>
+<ul>
+<li><strong>Custom tattoo stencils or hand-lettered commissions:</strong> Our Tattoo Font Generator creates digital reference previews only. A professional tattoo artist should always draw your final stencil so line weight, spacing, and curvature match your specific skin and placement.</li>
+<li><strong>Personal medical, dermatological, or diagnostic advice:</strong> None of our tools or articles provide medical or clinical advice.</li>
+<li><strong>Guaranteed brand-specific clothing fit:</strong> Our Jean Size Calculator provides a starting estimate based on standard proportion patterns. Because individual brands vary widely in cut, rise, vanity sizing, and fabric shrinkage, always compare your measurements to the retailer’s own size chart before ordering.</li>
+<li><strong>Guest-post link exchanges or automated SEO spam:</strong> We write all content in-house and do not accept paid link placements, sponsored articles, or automated outreach campaigns.</li>
+</ul>
+
+<h2>How we handle your contact message</h2>
+<p>When you submit the contact form on this page, your name, email address, topic, and message are validated by our Cloudflare Pages Function endpoint at <code>/api/contact</code>. We do not add your email address to any marketing list, sell contact details to third parties, or use automated drip campaigns. Your message is used solely to understand your question and reply if a response is needed.</p>
+<p>If you prefer not to use the web form, you can always write directly from your own email client to <a href="mailto:glamourstyledaily@gmail.com">glamourstyledaily@gmail.com</a>. We aim to read every genuine message and reply within two to three business days.</p>
+
+<h2>Troubleshooting common tool questions before you write</h2>
+<p>Many common questions can be solved in under a minute right inside the tool. Before sending a bug report, you can check these quick fixes for our four utilities:</p>
+<ul>
+<li><strong>Camera not opening in the Face Shape Detector:</strong> Make sure your browser has permission to access the camera for <code>glamourstyledaily.com</code> and that no other app (such as a video call) is currently holding the camera. If your device restricts camera access inside an in-app browser, open the page in Safari or Chrome, or upload an existing front-facing photo instead. All photo processing still happens locally on your device.</li>
+<li><strong>Downloaded tattoo PNG looks slightly different from the screen:</strong> Web fonts occasionally take a moment to finish loading on slower mobile connections. Wait a second after selecting a new lettering style before clicking Download PNG, and check whether your text exceeds the preview width if you are using a very large pixel size with wide letter spacing.</li>
+<li><strong>Kibbe quiz result feels split between two types:</strong> That is completely normal—most people sit near the border between two adjacent types in a family, such as Classic and Dramatic Classic, or Natural and Soft Natural. Look at the runner-up note inside your result card and compare the fabric and neckline tips for both types rather than treating a single label as rigid.</li>
+<li><strong>Jean size estimate differs from your favorite brand:</strong> Denim brands vary dramatically in vanity sizing, rise placement, and stretch recovery. If you only entered height and weight, add your waist and hip measurements for a much tighter confidence range, and switch between Stretch and Rigid denim depending on the cotton blend you plan to buy.</li>
+</ul>
+
+<h2>Browser compatibility and accessibility notes</h2>
+<p>We test Glamour Style Daily across modern mobile and desktop browsers, including Safari on iOS, Chrome on Android, and Chrome, Firefox, and Edge on Windows and macOS. Every interactive tool supports keyboard navigation, visible focus outlines, and screen-reader status announcements. If you rely on assistive technology such as VoiceOver, NVDA, or JAWS and encounter an unlabeled button, an unclear focus order, or a contrast issue, please let us know—accessibility fixes go straight to the top of our queue.</p>
+<p>Because our tools run entirely in your browser, ad-blockers or strict privacy extensions rarely interfere with them. However, if you disable JavaScript completely, the interactive calculators, quiz cards, and canvas editors will not be able to run, though all written guides and comparison tables remain readable.</p>
+
+<h2>Press, partnerships, and editorial inquiries</h2>
+<p>Journalists, stylists, educators, and independent creators are welcome to reference or link to any of our free tools. If you are writing a guide on private on-device beauty utilities, tattoo planning workflows, or online denim sizing and need clarification on how a formula or landmark ratio is calculated, reach out with "Press" or "Editorial" in your subject line and we will gladly share the plain-language methodology.</p>
+<p>We also welcome feedback from professional tattoo artists, opticians, tailors, and wardrobe stylists. Because our tools are built to bridge the gap between quick online research and real-world consultations, insights from practitioners help us refine our guidance—such as reminding readers about minimum font heights for healed ink, frame bridge width alongside face shape, or fabric recovery in high-stretch denim. If you notice a practical detail our guides should emphasize, send us a note anytime.</p>
+
+<h2>Summary of studio contact details</h2>
+<ul>
+<li><strong>Primary email:</strong> <a href="mailto:glamourstyledaily@gmail.com">glamourstyledaily@gmail.com</a></li>
+<li><strong>Web form endpoint:</strong> Protected Cloudflare Pages Function at <code>/api/contact</code></li>
+<li><strong>Typical response window:</strong> 2 to 3 business days for reader questions, bug reports, and editorial corrections</li>
+<li><strong>Editorial &amp; privacy references:</strong> <a href="/editorial-policy/">Editorial Policy</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details class="faq-item" open>
+    <summary>How long does it take to get a reply from Glamour Style Daily?</summary>
+    <p>We review messages regularly and aim to respond within 2 to 3 business days when a reply is needed. Bug reports affecting live tools are prioritized first.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Can I request a new tattoo font or sizing feature?</summary>
+    <p>Yes. Send us the style name, sizing system, or feature idea via the contact form or email and we will consider it for future updates.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Do you offer personal styling consultations or custom tattoo stencils?</summary>
+    <p>No. Our tools are self-serve browser utilities for style inspiration. For custom stencils or personal fittings, please consult a local tattoo artist or tailor.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Where should I report a privacy concern?</summary>
+    <p>Select "Privacy or terms question" in the form above or email <a href="mailto:glamourstyledaily@gmail.com">glamourstyledaily@gmail.com</a> with "Privacy" in the subject line.</p>
+  </details>
+</div>
+</article>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const statusEl = document.querySelector<HTMLElement>('#c-status');
+  const submitBtn = document.querySelector<HTMLButtonElement>('#c-submit');
+
+  if (form && statusEl && submitBtn) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const topic = String(data.get('topic') || 'general');
+      const message = String(data.get('message') || '').trim();
+
+      if (!name || !email || !email.includes('@') || message.length < 10) {
+        statusEl.textContent = 'Please enter your name, a valid email address, and a message of at least 10 characters.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      statusEl.textContent = 'Sending your message…';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, topic, message }),
+        });
+
+        if (res.ok) {
+          const payload = (await res.json()) as { message?: string };
+          statusEl.textContent = payload.message || 'Thank you! Your message has been received.';
+          form.reset();
+        } else {
+          statusEl.textContent = 'Our form endpoint returned an error. Please email glamourstyledaily@gmail.com directly.';
+        }
+      } catch {
+        statusEl.textContent = 'Could not reach the form endpoint in this environment. Please email glamourstyledaily@gmail.com directly.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send message';
+      }
+    });
+  }
+</script>
+</BaseLayout>

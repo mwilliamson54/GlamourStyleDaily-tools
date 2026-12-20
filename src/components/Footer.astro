@@ -1,0 +1,50 @@
+---
+const toolLinks = [
+  { href: '/tattoo-font-generator/', label: 'Tattoo font generator' },
+  { href: '/face-shape-detector/', label: 'Face shape detector' },
+  { href: '/kibbe-body-type-test/', label: 'Kibbe body type test' },
+  { href: '/jean-size-calculator/', label: 'Jean size calculator' },
+];
+
+const siteLinks = [
+  { href: '/about/', label: 'About Glamour Style Daily' },
+  { href: '/contact/', label: 'Contact Glamour Style Daily' },
+  { href: '/editorial-policy/', label: 'Editorial policy' },
+  { href: '/privacy/', label: 'Privacy policy' },
+  { href: '/terms/', label: 'Terms of use' },
+  { href: '/cookies/', label: 'Cookie policy' },
+];
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <h2>Style is a daily practice.</h2>
+      <p>
+        We make small, useful tools for big everyday decisions — from the lettering on your skin to
+        the fit of your favourite jeans.
+      </p>
+      <a class="btn btn--coral" href="mailto:glamourstyledaily@gmail.com">Say hello</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Tools</h3>
+      <ul>
+        {toolLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>The site</h3>
+      <ul>
+        <li><a href="/">Glamour Style Daily home</a></li>
+        {siteLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <span>© {new Date().getFullYear()} Glamour Style Daily LLC</span>
+    <span>Built with Astro · Privacy-first browser tools</span>
+  </div>
+</footer>

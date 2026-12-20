@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TattooTool from '../components/TattooTool.astro';
+import { Image } from 'astro:assets';
+import tattooImg from '../assets/images/tattoo-editorial.jpg';
+
+const title = "Free Tattoo Font Generator – Preview & Copy";
+const description = "Type a name, date, or phrase and preview tattoo fonts online. Try cursive, calligraphy, old English, and more. Free, no sign-up, no app needed.";
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glamourstyledaily.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Tattoo Font Generator', item: 'https://glamourstyledaily.com/tattoo-font-generator/' },
+    ],
+  },
+  {
+    '@type': 'WebApplication',
+    name: 'Free Tattoo Font Generator',
+    url: 'https://glamourstyledaily.com/tattoo-font-generator/',
+    description,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'HowTo',
+    name: 'How to preview tattoo fonts online',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: 'Type your text', text: 'Enter a name, date, numbers, or short phrase. The preview updates as you type.' },
+      { '@type': 'HowToStep', position: 2, name: 'Pick a style', text: 'Browse cursive, calligraphy, old English, typewriter, graffiti, fine line, handwriting, and serif, then adjust size and spacing.' },
+      { '@type': 'HowToStep', position: 3, name: 'Check the preview', text: 'View your design on different skin tones and placement previews such as wrist, forearm, collarbone, or shoulder.' },
+      { '@type': 'HowToStep', position: 4, name: 'Save or share', text: 'Download your design as a PNG image or copy a shareable link for your tattoo artist.' },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Is this tattoo font generator really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. You can type your text, try different styles, and preview your design without paying or creating an account.' } },
+      { '@type': 'Question', name: 'Can I download my design to show my tattoo artist?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Choose the style you like, then download the preview as a PNG image as a reference for your tattoo artist.' } },
+      { '@type': 'Question', name: 'Can I preview my text on different skin tones and body placements?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The preview lets you check your lettering against different skin tones and placement mockups.' } },
+      { '@type': 'Question', name: 'What is the difference between cursive and calligraphy tattoo lettering?', acceptedAnswer: { '@type': 'Answer', text: 'Cursive looks like smooth, connected handwriting, while calligraphy shows more contrast between thick and thin strokes.' } },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} pageClass="tool-page" schema={schema}>
+<nav aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+<li>Tattoo Font Generator</li>
+</ol>
+</nav>
+
+<article class="article">
+<h1>Free Tattoo Font Generator</h1>
+<p>Type a name, word, date, or short phrase and see it in tattoo lettering styles right on this page. This free tattoo font generator lets you compare looks, try different sizes, and check your text on screen before you talk with an artist. It works online in your browser, with no sign-up and no app download needed, so you can start planning your idea in minutes.</p>
+<p>Whether you want a cursive name tattoo, an old English word, Roman numerals for a date, or a simple typewriter phrase, you can preview it here. You can adjust the lettering, compare styles side by side, and save a reference image when you find a direction you like.</p>
+
+
+<TattooTool />
+
+<figure class="editorial-figure">
+  <Image src={tattooImg} alt="Calligraphy dip pen, black ink bottle, and cream sketchpad on a sunlit studio table" width={1180} height={664} />
+  <figcaption>Testing stroke weight, letter spacing, and contrast on paper before visiting your tattoo artist.</figcaption>
+</figure>
+
+
+
+<h2>How this free tattoo font generator works</h2>
+<ol>
+<li><strong>Type your text.</strong> Enter a name, a date, numbers, or a short phrase. The preview updates as you type, so you can try a few ideas quickly without starting over.</li>
+<li><strong>Pick a style.</strong> Browse cursive, calligraphy, old English, typewriter, graffiti, fine line, Roman numerals, and more. Adjust the size and spacing until the lettering feels right for your words.</li>
+<li><strong>Check the preview.</strong> View your design on different backgrounds and skin tones, and try a placement view to see how it may fit on areas like the wrist, forearm, collarbone, or shoulder.</li>
+<li><strong>Save or share.</strong> Download your design as an image or copy a shareable link to show your tattoo artist what you have in mind.</li>
+</ol>
+
+<h2>What you can preview with this tattoo font generator online</h2>
+<p>The preview is there to help you make choices before you sit in the chair. When you type your text, you can see how real lettering styles handle the shapes of your letters, the spaces between them, and the overall feel of the word. A name that looks soft in a flowing script can feel bold in blackletter or clean in a typewriter style. Seeing those differences side by side makes it easier to choose a direction that matches your personality and the mood of the tattoo.</p>
+<p>You can also test practical details. Try short words, numbers, dates, or a handwriting-style look, and check vertical layouts where they are available. Small changes matter a lot in tattoo lettering. A little extra spacing can make a script easier to read. A slightly larger size can help thin lines hold their shape. The preview lets you notice those details early, when they are easy to change.</p>
+<p>The skin-tone preview helps you compare contrast so you can judge how dark or light the lettering appears against different backgrounds. The placement preview helps you picture scale. A word that looks balanced on a forearm may feel crowded on a wrist or too small along the collarbone. When you find a version you like, download the preview as an image or copy a shareable link. Your artist can then redraw the lettering to suit your body, your placement, and the way ink settles over time.</p>
+
+<h2>Tattoo font generator cursive styles for names and quotes</h2>
+<p>Cursive tattoo lettering is one of the most popular choices for names and short quotes. The connected strokes create a flowing line that can feel personal, romantic, or classic. A cursive tattoo font generator for names is especially useful because the letter joins in your exact name can change the whole look. Try your name with a capital first letter, then compare it with all lowercase for a softer feel.</p>
+<p>When previewing cursive, check the loops on letters like l, g, and y, and make sure the joins do not crowd together. Thin cursive scripts can look elegant, but they need enough size and spacing to stay clear. If you want a free cursive look that still reads well, try a slightly bolder script and give the letters room to breathe.</p>
+
+<h2>Tattoo font generator calligraphy and formal lettering</h2>
+<p>Calligraphy tattoo fonts bring a pen-written feel with graceful contrast between thick and thin strokes. This style often feels more formal than everyday cursive. It works well for meaningful words, names, and short phrases where you want a polished look. Flourishes can add beauty, but they also take up space, so compare a version with a flourish and one without.</p>
+<p>Calligraphy needs room for its thin strokes to show. If the preview looks crowded, increase the size or choose a simpler calligraphy style. It is a strong choice when you want lettering that feels deliberate and elegant.</p>
+
+<h2>Tattoo font generator old English and blackletter</h2>
+<p>Old English tattoo fonts, also known as blackletter or gothic-style lettering, have bold vertical shapes and a traditional feel. This style stands out at larger sizes and works well for short words, initials, and statement pieces. Because blackletter is dense, spacing matters a lot. A little extra room between letters can make the word much easier to read.</p>
+<p>Use all capitals sparingly. Decorative capitals are often best at the start of a word, while a full word in all caps can become hard to read. For a clean Old English result, keep the text short and test the preview from a normal distance.</p>
+
+<h2>Tattoo font generator copy and paste text</h2>
+<p>A tattoo font generator copy and paste tool lets you copy stylized text into messages, bios, and posts. These styles usually use Unicode characters, not real font files. That means they are convenient for sharing, but they can look different across apps and devices. Some styles may also be read oddly by screen readers.</p>
+<p>Copy-and-paste text is fine for quick idea sharing, but it is not the best reference for a real tattoo. For tattoo planning, use a real font preview and download the image. Give your artist the image and the exact spelling of your text so they can create a clean, tattoo-ready version.</p>
+
+<h2>Tattoo font generator typewriter and minimal styles</h2>
+<p>Typewriter tattoo fonts use even, monospace spacing that feels clean and minimal. They are a popular choice for dates, coordinates, and short phrases because the letters and numbers line up neatly. A date like 06.09.1998 can look clear and balanced in a typewriter style.</p>
+<p>If you like simple lettering, typewriter fonts are a good option. Check punctuation and spacing, especially for dates and times. A slightly heavier typewriter style can stay readable at smaller sizes.</p>
+
+<h2>Tattoo font generator graffiti and bold lettering</h2>
+<p>Graffiti tattoo fonts bring street-style energy and bold shapes. They work best for short words, names, or expressive phrases where you want personality. Because graffiti lettering can be busy, legibility matters. Choose a style where the letters are still easy to recognize, and give the design enough space.</p>
+<p>Graffiti styles usually look best at medium to large sizes. For small tattoos, a simpler bold style is easier to read than a heavily detailed one.</p>
+
+<h2>Tattoo font generator fine line and minimalist lettering</h2>
+<p>Fine line tattoo fonts are light, delicate, and minimalist. They suit small words, initials, and subtle placements. The main thing to watch is size. Thin strokes need enough room to stay clear, and small gaps can soften over time. A fine line tattoo can look beautiful when it is planned with enough spacing and a realistic size.</p>
+<p>If you want a delicate look, try a slightly stronger version of the font or ask your artist to adjust the line weight. That can keep the minimalist feel while making the tattoo easier to live with.</p>
+
+<h2>Roman numeral and number tattoo font generator</h2>
+<p>Roman numerals are a classic choice for birthdays, anniversaries, and milestones. A Roman numeral tattoo font generator helps you convert a date and preview the result in different lettering styles. For example, 19 August 1994 becomes XIX.VIII.MCMXCIV. Always double-check the conversion before you commit.</p>
+<p>For regular numbers, a number tattoo font generator can help you test dates, lucky numbers, and coordinates. Pay attention to spacing and separators like dots or dashes. Clean, simple styles often make numbers easiest to read.</p>
+<table>
+<caption>Common Roman numeral examples</caption>
+<thead>
+<tr>
+<th scope="col">Number</th>
+<th scope="col">Roman numeral</th>
+<th scope="col">Number</th>
+<th scope="col">Roman numeral</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>I</td>
+<td>9</td>
+<td>IX</td>
+</tr>
+<tr>
+<td>4</td>
+<td>IV</td>
+<td>10</td>
+<td>X</td>
+</tr>
+<tr>
+<td>5</td>
+<td>V</td>
+<td>40</td>
+<td>XL</td>
+</tr>
+<tr>
+<td>7</td>
+<td>VII</td>
+<td>50</td>
+<td>L</td>
+</tr>
+<tr>
+<td>8</td>
+<td>VIII</td>
+<td>100</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+
+<h2>More lettering options: handwriting, vertical, and name ideas</h2>
+<p>Not every tattoo idea fits neatly into one style. You may want a handwriting-style look for a personal note, a vertical layout for a narrow placement, or a bold name design that feels unique. The best way to decide is to test the exact text you plan to use. A tattoo font generator for names can show you how each letter connects, while a date or number preview can help you check spacing.</p>
+<p>If you are choosing a tattoo for men or for anyone who prefers a stronger look, try old English, typewriter, bold script, or graffiti styles. If you want something softer, try fine line, cursive, or calligraphy. There are no strict rules. The right style is the one that fits your word, your placement, and your taste.</p>
+
+<h2>Tips for getting a tattoo font you still like later</h2>
+<ul>
+<li>Keep it short. One to three words are usually easier to read and place than a long sentence.</li>
+<li>Check the smallest letters. Letters like a, e, and s can close up in detailed scripts when the size is small.</li>
+<li>Try more than one style. The same word can feel gentle, classic, or bold depending on the lettering.</li>
+<li>Think about placement. Curved areas, small spots, and areas that move a lot can change how lettering looks.</li>
+<li>Test size and spacing. Give thin strokes and decorative loops enough room so they do not blend together.</li>
+<li>Bring a reference, not a final stencil. Your artist can adjust line weight and spacing so the design works well on your skin.</li>
+</ul>
+
+<section>
+<h2>Frequently asked questions</h2>
+
+<h3>Is this tattoo font generator really free?</h3>
+<p>Yes. You can type your text, try different styles, and preview your design without paying or creating an account. The tool runs in your browser, so you can use it on a phone or computer whenever you are planning a tattoo idea.</p>
+
+<h3>Can I download my design to show my tattoo artist?</h3>
+<p>Yes. Choose the style you like, then download the preview as an image. Tattoo artists usually redraw lettering to fit your skin and placement, so treat the download as a helpful reference rather than a finished stencil.</p>
+
+<h3>Can I preview my text on different skin tones and body placements?</h3>
+<p>You can. The preview lets you check your lettering against different backgrounds and skin tones, and you can view it in placement mockups for common areas. This helps you judge contrast and size before you make a decision.</p>
+
+<h3>Can I copy and paste the fonts into another app?</h3>
+<p>For some styles, you can copy and paste text that uses special Unicode characters. These are not real fonts, so they may look different across apps and devices, and screen readers may not read them clearly. They are fine for sharing a message, but for a tattoo, download the image preview and show it to your artist.</p>
+
+<h3>Does this tattoo font generator work online on my phone?</h3>
+<p>Yes. It works in a mobile browser, so you can test ideas on your phone without installing a separate app. This is handy when you want to compare styles, save a screenshot, or send a shareable link for feedback.</p>
+
+<h3>Can I use this tattoo font generator for names and numbers?</h3>
+<p>Yes. You can preview names, single words, short quotes, dates, and numbers. For names, pay attention to how letters connect. For numbers and dates, check spacing and readability, especially if you want a smaller tattoo or a fine line style.</p>
+
+<h3>What is the difference between cursive and calligraphy tattoo lettering?</h3>
+<p>Cursive usually looks like smooth, connected handwriting, with a relaxed flow. Calligraphy often shows more contrast between thick and thin strokes and can feel more formal. If you like a softer everyday look, cursive may fit. If you want a more decorative, pen-written feel, calligraphy may be closer to what you want.</p>
+
+<h3>How do I pick the best font style for my tattoo?</h3>
+<p>Start with your text and placement. Short names often suit cursive or fine line. Dates work well in typewriter or Roman numerals. Bold words can suit old English or graffiti. Preview a few options, then choose the one that stays readable at the size you want.</p>
+</section>
+
+<h2>Related tools</h2>
+<p>Explore more free style tools on Glamour Style Daily.</p>
+<ul>
+<li><a href="/face-shape-detector/">Free face shape detector</a> — Find your face shape from a photo or camera, with results processed on your device.</li>
+<li><a href="/kibbe-body-type-test/">Free Kibbe body type test</a> — Answer a short style quiz to explore the Kibbe type that may fit you best.</li>
+<li><a href="/jean-size-calculator/">Jean size calculator</a> — Estimate a starting jean size using your measurements.</li>
+</ul>
+
+<p>Note: Fonts look different on screen than they do healed in skin. Bring your design to a professional tattoo artist, who can adapt line weight, spacing, and size for your placement.</p>
+
+</article>
+</BaseLayout>

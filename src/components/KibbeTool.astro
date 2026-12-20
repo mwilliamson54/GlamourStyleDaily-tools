@@ -1,0 +1,628 @@
+---
+// The 13 Kibbe-inspired outcomes are defined inside the client script below.
+---
+
+<section class="kibbe-tool tool-card" aria-labelledby="kibbe-tool-heading">
+  <div class="tool-head">
+    <span class="tool-kicker">Live tool · Style line studio</span>
+    <h2 id="kibbe-tool-heading">Explore your closest Kibbe type</h2>
+    <p>
+      Take the visual quiz with shape cards, or switch to measurements. Your result is a style
+      starting point — never a rule about your body or your worth.
+    </p>
+  </div>
+
+  <div class="mode-tabs" role="tablist" aria-label="Kibbe test mode">
+    <button class="btn kibbe-mode is-active" type="button" data-kibbe-mode="quiz" role="tab" aria-selected="true">
+      Visual quiz
+    </button>
+    <button class="btn kibbe-mode" type="button" data-kibbe-mode="measure" role="tab" aria-selected="false">
+      Measurements
+    </button>
+  </div>
+
+  <div class="kibbe-grid">
+    <div class="panel" id="kibbe-quiz-panel">
+      <div class="quiz-topline">
+        <span id="quiz-count">Question 1 of 8</span>
+        <div class="progress-track" aria-hidden="true"><i id="quiz-progress"></i></div>
+      </div>
+      <h3 id="quiz-question">Loading question…</h3>
+      <div class="quiz-options" id="quiz-options" role="group" aria-label="Answer options"></div>
+      <div class="quiz-nav">
+        <button class="btn" id="quiz-back" type="button">Back</button>
+        <button class="btn btn--primary" id="quiz-next" type="button">Next</button>
+      </div>
+      <p class="status" id="quiz-status" role="status" aria-live="polite">Choose the answer that feels closest most of the time.</p>
+    </div>
+
+    <div class="panel" id="kibbe-measure-panel" hidden>
+      <div class="segmented" role="group" aria-label="Measurement units">
+        <button class="btn btn--small kibbe-unit is-active" type="button" data-kibbe-unit="cm" aria-pressed="true">Centimetres (cm)</button>
+        <button class="btn btn--small kibbe-unit" type="button" data-kibbe-unit="in" aria-pressed="false">Inches (in)</button>
+      </div>
+      <div class="measure-grid">
+        <label>
+          <span>Height (<small class="kibbe-unit-label">cm</small>)</span>
+          <input class="number-input" id="m-height" type="number" min="45" max="220" step="0.1" inputmode="decimal" placeholder="168" />
+        </label>
+        <label>
+          <span>Wrist circumference (<small class="kibbe-unit-label">cm</small>)</span>
+          <input class="number-input" id="m-wrist" type="number" min="4" max="30" step="0.1" inputmode="decimal" placeholder="16" />
+        </label>
+        <label>
+          <span>Shoulder width (<small class="kibbe-unit-label">cm</small>)</span>
+          <input class="number-input" id="m-shoulder" type="number" min="10" max="70" step="0.1" inputmode="decimal" placeholder="40" />
+        </label>
+        <label>
+          <span>Hip width (<small class="kibbe-unit-label">cm</small>)</span>
+          <input class="number-input" id="m-hip" type="number" min="10" max="75" step="0.1" inputmode="decimal" placeholder="38" />
+        </label>
+        <label>
+          <span>Waist circumference (<small class="kibbe-unit-label">cm</small>)</span>
+          <input class="number-input" id="m-waist" type="number" min="16" max="150" step="0.1" inputmode="decimal" placeholder="72" />
+        </label>
+        <label>
+          <span>Bust / chest circumference (<small class="kibbe-unit-label">cm</small>)</span>
+          <input class="number-input" id="m-bust" type="number" min="20" max="170" step="0.1" inputmode="decimal" placeholder="92" />
+        </label>
+      </div>
+      <div class="button-row measure-actions">
+        <button class="btn btn--primary" id="measure-calc" type="button">Calculate closest type</button>
+        <button class="btn" id="measure-clear" type="button">Clear</button>
+      </div>
+      <p class="status" id="measure-status" role="status" aria-live="polite">
+        Measurements give one lens. Pair them with the visual quiz for a fuller picture.
+      </p>
+    </div>
+
+    <div class="result-card kibbe-result" id="kibbe-result" hidden aria-live="polite"></div>
+  </div>
+
+  <p class="tool-hint">
+    This is an independent, unofficial Kibbe-inspired tool for style exploration. It is not
+    affiliated with or endorsed by David Kibbe.
+  </p>
+</section>
+
+<script>
+  const rootElement = document.querySelector('.kibbe-tool');
+
+  if (rootElement) {
+    const root = rootElement;
+    interface QuizOption {
+      label: string;
+      shape: string;
+      detail?: string;
+      scores: Record<string, number>;
+    }
+
+    interface QuizQuestion {
+      question: string;
+      options: QuizOption[];
+    }
+
+    const questions: QuizQuestion[] = [
+      {
+        question: 'What is your overall vertical line?',
+        options: [
+          { label: 'Long and elongated', shape: 'long', scores: { Dramatic: 3, 'Soft Dramatic': 2, 'Flamboyant Natural': 1 } },
+          { label: 'Moderate and balanced', shape: 'balanced', scores: { Classic: 3, 'Dramatic Classic': 1, Natural: 1 } },
+          { label: 'Compact and lively', shape: 'compact', scores: { Gamine: 3, 'Soft Gamine': 2, 'Flamboyant Gamine': 1 } },
+        ],
+      },
+      {
+        question: 'How would you describe your shoulder line?',
+        options: [
+          { label: 'Broad or square', shape: 'broad', scores: { 'Flamboyant Natural': 3, Natural: 2, 'Soft Natural': 1 } },
+          { label: 'Soft or gently sloped', shape: 'soft', scores: { Romantic: 3, 'Theatrical Romantic': 2, 'Soft Classic': 1 } },
+          { label: 'Even and moderate', shape: 'balanced', scores: { Classic: 2, 'Dramatic Classic': 2, 'Soft Classic': 1 } },
+        ],
+      },
+      {
+        question: 'What kind of bone structure reads most clearly?',
+        options: [
+          { label: 'Sharp and angular', shape: 'sharp', scores: { Dramatic: 3, 'Flamboyant Gamine': 2, 'Flamboyant Natural': 1 } },
+          { label: 'Soft and rounded', shape: 'curve', scores: { Romantic: 3, 'Soft Gamine': 2, 'Soft Natural': 1 } },
+          { label: 'Somewhere in between', shape: 'balanced', scores: { Classic: 2, Natural: 1, 'Soft Classic': 1, Gamine: 1 } },
+        ],
+      },
+      {
+        question: 'How does flesh softness show on your frame?',
+        options: [
+          { label: 'Smooth and soft', shape: 'soft', scores: { Romantic: 2, 'Soft Natural': 2, 'Soft Classic': 2, 'Soft Gamine': 1 } },
+          { label: 'Lean and defined', shape: 'sharp', scores: { Dramatic: 2, Natural: 1, Gamine: 2, 'Flamboyant Natural': 1 } },
+          { label: 'A soft / sharp mix', shape: 'mixed', scores: { 'Soft Dramatic': 2, 'Theatrical Romantic': 2, 'Dramatic Classic': 1 } },
+        ],
+      },
+      {
+        question: 'How defined is your waistline?',
+        options: [
+          { label: 'Clearly defined', shape: 'curve', scores: { 'Theatrical Romantic': 3, 'Soft Gamine': 2, Classic: 1 } },
+          { label: 'Slightly defined', shape: 'soft', scores: { 'Soft Natural': 2, 'Dramatic Classic': 2, Natural: 1 } },
+          { label: 'Straight or subtle', shape: 'long', scores: { Dramatic: 2, 'Flamboyant Natural': 2, Gamine: 2 } },
+        ],
+      },
+      {
+        question: 'What face impression do you get most often?',
+        options: [
+          { label: 'Bold and striking', shape: 'sharp', scores: { Dramatic: 3, 'Soft Dramatic': 2, 'Theatrical Romantic': 1 } },
+          { label: 'Fresh and youthful', shape: 'compact', scores: { Gamine: 2, 'Soft Gamine': 2, 'Flamboyant Gamine': 2 } },
+          { label: 'Soft and approachable', shape: 'curve', scores: { Romantic: 2, 'Soft Classic': 2, 'Soft Natural': 1 } },
+        ],
+      },
+      {
+        question: 'Which clothing line do you reach for again and again?',
+        options: [
+          { label: 'Long, structured, and clean', shape: 'long', scores: { Dramatic: 2, 'Dramatic Classic': 3, Classic: 1 } },
+          { label: 'Relaxed and easy', shape: 'broad', scores: { Natural: 3, 'Flamboyant Natural': 2, 'Soft Natural': 1 } },
+          { label: 'Playful with contrast', shape: 'compact', scores: { Gamine: 2, 'Flamboyant Gamine': 3, 'Soft Gamine': 1 } },
+          { label: 'Soft and draped', shape: 'soft', scores: { Romantic: 2, 'Theatrical Romantic': 2, 'Soft Classic': 2 } },
+        ],
+      },
+      {
+        question: 'Which overall shape feels closest to you?',
+        options: [
+          { label: 'Long and narrow', shape: 'long', scores: { Dramatic: 4, 'Soft Dramatic': 1 } },
+          { label: 'Broad and straight', shape: 'broad', scores: { 'Flamboyant Natural': 3, Natural: 2 } },
+          { label: 'Balanced and even', shape: 'balanced', scores: { Classic: 3, 'Dramatic Classic': 1, 'Soft Classic': 1 } },
+          { label: 'Short and compact', shape: 'compact', scores: { Gamine: 3, 'Soft Gamine': 1, 'Flamboyant Gamine': 1 } },
+          { label: 'Curvy and soft', shape: 'curve', scores: { Romantic: 3, 'Theatrical Romantic': 2 } },
+        ],
+      },
+    ];
+
+    const typeData: Record<string, { family: string; tagline: string; tips: string[] }> = {
+      Dramatic: {
+        family: 'Dramatic',
+        tagline: 'Long, sharp, and impossible to miss.',
+        tips: ['Try long vertical lines and clean tailoring.', 'High contrast can look striking.', 'Simple shapes often beat fussy detail.'],
+      },
+      'Soft Dramatic': {
+        family: 'Dramatic',
+        tagline: 'Long lines with a lush, soft edge.',
+        tips: ['Keep the vertical line, add soft drape.', 'Dramatic sleeves and flowing fabrics can shine.', 'Balance bold structure with gentle texture.'],
+      },
+      'Flamboyant Natural': {
+        family: 'Natural',
+        tagline: 'Broad, relaxed, and free-spirited.',
+        tips: ['Look for wider shapes and uncluttered lines.', 'Natural texture and layering suit you.', 'Avoid overly narrow tailoring.'],
+      },
+      Natural: {
+        family: 'Natural',
+        tagline: 'Easy, open, and quietly confident.',
+        tips: ['Relaxed tailoring can look effortless.', 'Mid-weight fabrics hold shape nicely.', 'Keep details practical and unfussy.'],
+      },
+      'Soft Natural': {
+        family: 'Natural',
+        tagline: 'Relaxed lines with gentle softness.',
+        tips: ['Choose soft structure over stiff shape.', 'V-necklines and easy layers are useful.', 'Look for relaxed fit with gentle definition.'],
+      },
+      'Dramatic Classic': {
+        family: 'Classic',
+        tagline: 'Crisp balance with a tailored finish.',
+        tips: ['Tailored, symmetrical pieces are a strong base.', 'Add one sharp detail rather than many.', 'Clean hems and neat structure matter.'],
+      },
+      Classic: {
+        family: 'Classic',
+        tagline: 'Even, graceful, and timeless.',
+        tips: ['Balanced cuts and moderate detail work well.', 'Build a wardrobe around reliable basics.', 'Simplicity is your strongest feature.'],
+      },
+      'Soft Classic': {
+        family: 'Classic',
+        tagline: 'Balanced lines with a softer glow.',
+        tips: ['Choose gentle tailoring and soft fabric.', 'Symmetry still helps, but avoid stiffness.', 'Polished does not have to mean severe.'],
+      },
+      'Flamboyant Gamine': {
+        family: 'Gamine',
+        tagline: 'Compact, graphic, and full of contrast.',
+        tips: ['Play with contrast and broken lines.', 'Cropped pieces and bold details can work.', 'Keep proportions lively, not overly fitted.'],
+      },
+      Gamine: {
+        family: 'Gamine',
+        tagline: 'Bright, neat, and playful.',
+        tips: ['Small details and neat lines are useful.', 'Mix textures for visual interest.', 'Avoid drowning your frame in fabric.'],
+      },
+      'Soft Gamine': {
+        family: 'Gamine',
+        tagline: 'Petite lines with a soft, lively mix.',
+        tips: ['Combine soft detail with compact shapes.', 'Try contrast in a gentle, playful way.', 'Watch length so the outfit does not overwhelm.'],
+      },
+      'Theatrical Romantic': {
+        family: 'Romantic',
+        tagline: 'Softly defined with a touch of drama.',
+        tips: ['Look for soft structure and defined waistlines.', 'Rich texture can feel luxurious.', 'Delicate detail beats heavy ornament.'],
+      },
+      Romantic: {
+        family: 'Romantic',
+        tagline: 'Rounded, lush, and gently flowing.',
+        tips: ['Soft drape and rounded lines are your friends.', 'Choose fabric that moves with you.', 'Keep shape soft rather than severe.'],
+      },
+    };
+
+    const count = root.querySelector('#quiz-count') as HTMLElement;
+    const progress = root.querySelector('#quiz-progress') as HTMLElement;
+    const questionEl = root.querySelector('#quiz-question') as HTMLElement;
+    const optionsEl = root.querySelector('#quiz-options') as HTMLElement;
+    const backButton = root.querySelector('#quiz-back') as HTMLButtonElement;
+    const nextButton = root.querySelector('#quiz-next') as HTMLButtonElement;
+    const quizStatus = root.querySelector('#quiz-status') as HTMLElement;
+    const quizPanel = root.querySelector('#kibbe-quiz-panel') as HTMLElement;
+    const measurePanel = root.querySelector('#kibbe-measure-panel') as HTMLElement;
+    const measureStatus = root.querySelector('#measure-status') as HTMLElement;
+    const result = root.querySelector('#kibbe-result') as HTMLElement;
+
+    let current = 0;
+    let measureUnit: 'cm' | 'in' = 'cm';
+    const answers: number[] = questions.map(() => -1);
+
+    function renderQuestion() {
+      const question = questions[current];
+      count.textContent = `Question ${current + 1} of ${questions.length}`;
+      progress.style.width = `${((current + 1) / questions.length) * 100}%`;
+      questionEl.textContent = question.question;
+      optionsEl.innerHTML = '';
+
+      question.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'quiz-option';
+        button.setAttribute('aria-pressed', String(answers[current] === index));
+        button.innerHTML = `
+          <span class="quiz-shape shape-${option.shape}" aria-hidden="true"></span>
+          <span class="quiz-option__text">${option.label}</span>
+        `;
+        button.addEventListener('click', () => {
+          answers[current] = index;
+          quizStatus.textContent = `Saved: ${option.label}`;
+          renderQuestion();
+        });
+        optionsEl.appendChild(button);
+      });
+
+      backButton.disabled = current === 0;
+      nextButton.textContent = current === questions.length - 1 ? 'See my result' : 'Next';
+    }
+
+    function showResult(name: string, source: string, runnerUp?: string) {
+      const data = typeData[name];
+      const closeNote = runnerUp
+        ? `<p><strong>You also leaned toward ${runnerUp}.</strong> Read both descriptions and try lines from each.</p>`
+        : '';
+
+      result.innerHTML = `
+        <span class="result-card__eyebrow">${source} · closest match</span>
+        <p class="result-card__title">${name}</p>
+        <p><strong>${data.family} family.</strong> ${data.tagline}</p>
+        <ul>${data.tips.map((tip) => `<li>${tip}</li>`).join('')}</ul>
+        ${closeNote}
+        <div class="button-row" style="margin-top: 1rem;">
+          <button class="btn btn--small" id="kibbe-copy" type="button">Copy result</button>
+          <button class="btn btn--small" id="kibbe-retake" type="button">Retake quiz</button>
+        </div>
+      `;
+      result.querySelector('#kibbe-copy')?.addEventListener('click', async (event) => {
+        const btn = event.currentTarget as HTMLButtonElement;
+        const summary = `My closest Kibbe style match: ${name} (${data.family} family) — ${data.tagline}`;
+        try {
+          await navigator.clipboard.writeText(summary);
+          btn.textContent = 'Copied!';
+          window.setTimeout(() => (btn.textContent = 'Copy result'), 1400);
+        } catch {
+          btn.textContent = 'Copy unavailable';
+        }
+      });
+      result.querySelector('#kibbe-retake')?.addEventListener('click', () => {
+        current = 0;
+        for (let i = 0; i < answers.length; i++) answers[i] = -1;
+        result.hidden = true;
+        quizStatus.textContent = 'Quiz reset. Choose the answer that feels closest most of the time.';
+        renderQuestion();
+      });
+      result.hidden = false;
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function scoreQuiz() {
+      const scores: Record<string, number> = {};
+      Object.keys(typeData).forEach((name) => (scores[name] = 0));
+
+      questions.forEach((question, index) => {
+        const chosen = answers[index];
+        if (chosen < 0) return;
+        Object.entries(question.options[chosen].scores).forEach(([name, points]) => {
+          scores[name] = (scores[name] || 0) + points;
+        });
+      });
+
+      const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const runnerUp = ranked[1] && ranked[1][1] >= ranked[0][1] - 2 ? ranked[1][0] : undefined;
+      showResult(ranked[0][0], 'Visual quiz', runnerUp);
+    }
+
+    function calculateFromMeasurements() {
+      const ids = ['m-height', 'm-wrist', 'm-shoulder', 'm-hip', 'm-waist', 'm-bust'];
+      const rawValues = ids.map((id) => Number((root.querySelector(`#${id}`) as HTMLInputElement).value));
+
+      if (rawValues.some((value) => !Number.isFinite(value) || value <= 0)) {
+        measureStatus.textContent = 'Please enter all six measurements before calculating.';
+        return;
+      }
+
+      const values = measureUnit === 'in' ? rawValues.map((v) => v * 2.54) : rawValues;
+      const [height, wrist, shoulder, hip, waist, bust] = values;
+      const frame = Math.max(shoulder, hip) / wrist;
+      const curve = (bust + hip) / 2 - waist;
+
+      const vertical = height >= 175 ? 'long' : height <= 162 ? 'short' : 'moderate';
+      const frameKind = frame >= 6.8 ? 'broad' : frame <= 5.4 ? 'narrow' : 'moderate';
+      const curveKind = curve >= 13 ? 'soft' : curve <= 5 ? 'sharp' : 'balanced';
+
+      let name = 'Classic';
+
+      if (vertical === 'long') {
+        if (frameKind === 'broad') name = curveKind === 'soft' ? 'Soft Natural' : curveKind === 'sharp' ? 'Flamboyant Natural' : 'Natural';
+        else name = curveKind === 'soft' ? 'Soft Dramatic' : 'Dramatic';
+      } else if (vertical === 'short') {
+        if (curveKind === 'soft') name = frameKind === 'narrow' ? 'Theatrical Romantic' : 'Soft Gamine';
+        else if (curveKind === 'sharp') name = frameKind === 'broad' ? 'Flamboyant Gamine' : 'Gamine';
+        else name = frameKind === 'narrow' ? 'Gamine' : 'Soft Gamine';
+      } else if (curveKind === 'soft') {
+        name = frameKind === 'narrow' ? 'Theatrical Romantic' : frameKind === 'broad' ? 'Soft Natural' : 'Soft Classic';
+      } else if (curveKind === 'sharp') {
+        name = frameKind === 'broad' ? 'Flamboyant Natural' : 'Dramatic Classic';
+      } else {
+        name = frameKind === 'broad' ? 'Natural' : 'Classic';
+      }
+
+      measureStatus.textContent = `Based on your ratios: ${vertical} line, ${frameKind} frame, ${curveKind} softness. Combine this with the visual quiz.`;
+      showResult(name, 'Measurements');
+    }
+
+    backButton.addEventListener('click', () => {
+      if (current > 0) {
+        current -= 1;
+        quizStatus.textContent = 'Update your answer if you like.';
+        renderQuestion();
+      }
+    });
+
+    nextButton.addEventListener('click', () => {
+      if (answers[current] < 0) {
+        quizStatus.textContent = 'Choose an answer before moving on.';
+        return;
+      }
+      if (current === questions.length - 1) scoreQuiz();
+      else {
+        current += 1;
+        quizStatus.textContent = 'Choose the answer that feels closest most of the time.';
+        renderQuestion();
+      }
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-kibbe-mode]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const mode = button.dataset.kibbeMode;
+        const isQuiz = mode === 'quiz';
+        quizPanel.hidden = !isQuiz;
+        measurePanel.hidden = isQuiz;
+        root.querySelectorAll<HTMLButtonElement>('[data-kibbe-mode]').forEach((tab) => {
+          const active = tab === button;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+      });
+    });
+
+    root.querySelector('#measure-calc')!.addEventListener('click', calculateFromMeasurements);
+    root.querySelector('#measure-clear')!.addEventListener('click', () => {
+      idsClear();
+      measureStatus.textContent = `Fields cleared. Enter ${measureUnit === 'cm' ? 'centimetres' : 'inches'} to try again.`;
+      result.hidden = true;
+    });
+
+    const measurePlaceholders = {
+      cm: { 'm-height': '168', 'm-wrist': '16', 'm-shoulder': '40', 'm-hip': '38', 'm-waist': '72', 'm-bust': '92' },
+      in: { 'm-height': '66', 'm-wrist': '6.3', 'm-shoulder': '15.7', 'm-hip': '15', 'm-waist': '28.3', 'm-bust': '36.2' },
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-kibbe-unit]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const next = button.dataset.kibbeUnit as 'cm' | 'in';
+        if (next === measureUnit) return;
+        ['m-height', 'm-wrist', 'm-shoulder', 'm-hip', 'm-waist', 'm-bust'].forEach((id) => {
+          const input = root.querySelector(`#${id}`) as HTMLInputElement;
+          if (input.value) {
+            const val = Number(input.value);
+            input.value = String(Math.round((next === 'in' ? val / 2.54 : val * 2.54) * 10) / 10);
+          }
+          input.placeholder = measurePlaceholders[next][id as keyof typeof measurePlaceholders.cm];
+        });
+        measureUnit = next;
+        root.querySelectorAll<HTMLElement>('.kibbe-unit-label').forEach((el) => (el.textContent = next));
+        root.querySelectorAll<HTMLButtonElement>('[data-kibbe-unit]').forEach((tab) => {
+          const active = tab === button;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-pressed', String(active));
+        });
+        measureStatus.textContent = `Units switched to ${next === 'cm' ? 'centimetres' : 'inches'}.`;
+      });
+    });
+
+    root.querySelectorAll<HTMLInputElement>('#kibbe-measure-panel .number-input').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          calculateFromMeasurements();
+        }
+      });
+    });
+
+    function idsClear() {
+      ['m-height', 'm-wrist', 'm-shoulder', 'm-hip', 'm-waist', 'm-bust'].forEach((id) => {
+        (root.querySelector(`#${id}`) as HTMLInputElement).value = '';
+      });
+    }
+
+    renderQuestion();
+  }
+</script>
+
+<style>
+  .kibbe-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .kibbe-mode.is-active {
+    color: #fff;
+    background: var(--plum);
+    border-color: var(--plum);
+  }
+
+  .quiz-topline {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--plum);
+    font-family: var(--ui);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .progress-track {
+    height: 8px;
+    overflow: hidden;
+    background: var(--paper-3);
+    border-radius: 999px;
+  }
+
+  .progress-track i {
+    display: block;
+    width: 12.5%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--coral), var(--gold));
+    border-radius: inherit;
+    transition: width 220ms ease;
+  }
+
+  #quiz-question {
+    margin: 1.1rem 0;
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .quiz-options {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .quiz-option {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    color: var(--ink);
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .quiz-option:hover {
+    border-color: var(--coral);
+    transform: translateX(3px);
+  }
+
+  .quiz-option[aria-pressed='true'] {
+    color: #fff;
+    background: var(--plum);
+    border-color: var(--plum);
+  }
+
+  .quiz-option__text {
+    font-weight: 600;
+  }
+
+  .quiz-shape {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(145deg, var(--lilac), var(--gold));
+    border: 2px solid var(--plum);
+    box-shadow: 3px 3px 0 rgba(240, 90, 69, 0.35);
+  }
+
+  .shape-long { width: 20px; height: 44px; margin: 0 12px; border-radius: 12px; }
+  .shape-broad { width: 44px; height: 28px; margin: 8px 0; border-radius: 8px; }
+  .shape-soft { border-radius: 52% 52% 42% 42%; }
+  .shape-curve { width: 34px; height: 44px; margin: 0 5px; border-radius: 48% 48% 42% 42%; }
+  .shape-compact { width: 32px; height: 32px; margin: 6px; border-radius: 10px 10px 16px 16px; }
+  .shape-sharp { clip-path: polygon(50% 0, 100% 38%, 78% 100%, 22% 100%, 0 38%); }
+  .shape-balanced { width: 34px; height: 42px; margin: 0 5px; border-radius: 16px 16px 10px 10px; }
+  .shape-mixed { clip-path: polygon(0 18%, 58% 0, 100% 32%, 82% 100%, 12% 82%); }
+
+  .quiz-nav,
+  .measure-actions {
+    margin-top: 1rem;
+  }
+
+  .quiz-nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .quiz-nav .btn:last-child {
+    margin-left: auto;
+  }
+
+  .measure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .measure-grid label {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .measure-grid label span {
+    color: var(--plum);
+    font-family: var(--ui);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .kibbe-result {
+    grid-column: 1 / -1;
+  }
+
+  .kibbe-result p,
+  .kibbe-result li {
+    font-size: 0.94rem;
+  }
+
+  @media (max-width: 900px) {
+    .kibbe-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .measure-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

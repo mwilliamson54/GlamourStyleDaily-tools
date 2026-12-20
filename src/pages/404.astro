@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = "Page Not Found – Glamour Style Daily";
+const description = "The page you requested could not be found. Explore our free browser-based style and beauty tools.";
+---
+
+<BaseLayout title={title} description={description} pageClass="info-page" noindex={true}>
+<nav aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+<li>404</li>
+</ol>
+</nav>
+
+<article class="article">
+<h1>Page Not Found</h1>
+<p>Sorry, we could not find the page you were looking for. It may have been moved, renamed, or typed with a small typo.</p>
+<p>You can return to the <a href="/">Glamour Style Daily homepage</a> or jump straight into one of our free browser tools below:</p>
+
+<ul>
+<li><a href="/tattoo-font-generator/">Free Tattoo Font Generator</a> — Preview lettering styles, placement scale, and Roman numeral dates.</li>
+<li><a href="/face-shape-detector/">Free Face Shape Detector</a> — Check your face and eye proportions privately on your device.</li>
+<li><a href="/kibbe-body-type-test/">Free Kibbe Body Type Test</a> — Take the visual quiz or use centimetre/inch measurements.</li>
+<li><a href="/jean-size-calculator/">Jean Size Calculator</a> — Estimate a starting US, UK, EU, or waist × inseam denim size.</li>
+</ul>
+</article>
+</BaseLayout>

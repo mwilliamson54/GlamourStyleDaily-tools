@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KibbeTool from '../components/KibbeTool.astro';
+import { Image } from 'astro:assets';
+import kibbeImg from '../assets/images/kibbe-editorial.jpg';
+
+const title = "Free Kibbe Body Type Test – Online Quiz";
+const description = "Take a free Kibbe body type test online with pictures and optional measurements. Find your closest Kibbe type with a simple, private style quiz.";
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glamourstyledaily.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Kibbe Body Type Test', item: 'https://glamourstyledaily.com/kibbe-body-type-test/' },
+    ],
+  },
+  {
+    '@type': 'WebApplication',
+    name: 'Free Kibbe Body Type Test',
+    url: 'https://glamourstyledaily.com/kibbe-body-type-test/',
+    description,
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'HowTo',
+    name: 'How to take the Kibbe body type test',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: 'Choose your mode', text: 'Pick the 8-question visual quiz with shape cards or switch to Measurements mode (cm or inches).' },
+      { '@type': 'HowToStep', position: 2, name: 'Answer simple questions', text: 'Evaluate your vertical line, shoulder line, bone structure, and clothing line preferences.' },
+      { '@type': 'HowToStep', position: 3, name: 'See your closest type', text: 'Review your closest match among the 13 Kibbe types, family notes, and practical styling tips.' },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What are the 13 Kibbe types and five families?', acceptedAnswer: { '@type': 'Answer', text: 'The five families are Dramatic, Natural, Classic, Gamine, and Romantic, spanning 13 types from Dramatic to Romantic.' } },
+      { '@type': 'Question', name: 'Is this the official Kibbe test?', acceptedAnswer: { '@type': 'Answer', text: 'No. This is an independent, unofficial interpretation made for entertainment and style inspiration, not affiliated with David Kibbe.' } },
+      { '@type': 'Question', name: 'What should I do with my result?', acceptedAnswer: { '@type': 'Answer', text: 'Use it to experiment with clothing lines, fabrics, and shapes. Start with one or two ideas and keep what feels comfortable.' } },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} pageClass="tool-page" schema={schema}>
+<nav aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+<li>Kibbe Body Type Test</li>
+</ol>
+</nav>
+
+<article class="article">
+<h1>Free Kibbe Body Type Test</h1>
+<p>Take this free Kibbe body type test online to explore which Kibbe style type may fit you best. You can use the illustrated quiz with pictures or choose a measurements option if you prefer numbers. The result is a starting point for understanding lines, shapes, and outfit balance, not a label that defines you.</p>
+<p>This Kibbe body type test is designed to be simple, private, and useful for real style choices. It works for women, men, and anyone who wants to understand their proportions in a more visual way.</p>
+
+
+<KibbeTool />
+
+<figure class="editorial-figure">
+  <Image src={kibbeImg} alt="Minimalist boutique rack with tailored ivory blazer, plum silk blouse, and pleated sage trousers" width={1180} height={664} />
+  <figcaption>Comparing structured tailoring, relaxed drape, and balanced silhouettes across wardrobe staples.</figcaption>
+</figure>
+
+
+
+<h2>How the Kibbe body type test works</h2>
+<ol>
+<li><strong>Choose your mode.</strong> Take the quiz with pictures or use the measurements option. The picture quiz is quick and visual.</li>
+<li><strong>Answer simple questions.</strong> You will look at bone structure, body proportions, and overall shape. There are no right or wrong answers.</li>
+<li><strong>See your closest type.</strong> You get a suggested Kibbe type, a short explanation, and style ideas you can try.</li>
+</ol>
+
+<h2>Kibbe body type test online with pictures</h2>
+<p>If you like visual choices, the Kibbe body type test with pictures is the easiest place to start. Each question shows simple illustrations so you can compare shapes without guessing fashion terms. This is helpful if you have never used the Kibbe system before.</p>
+<p>The quiz looks at overall balance: whether your lines look sharp or soft, long or compact, broad or narrow. It is not about size or weight. A plus-size person and a straight-size person can share the same Kibbe type. The system is about proportions and the impression your lines create.</p>
+<p>Take your time with the pictures. If you feel stuck between two answers, pick the one that feels closest most of the time. You can also retake the quiz later. Many people find that a second look makes the result clearer.</p>
+
+<h2>Kibbe body type test with measurements</h2>
+<p>Some people prefer numbers. The Kibbe body type test with measurements option lets you enter height and a few body measurements to get a more structured starting point. Measurements can be useful when you are unsure about visual questions, but they do not tell the whole story.</p>
+<p>The Kibbe system also considers bone shape, shoulder line, and the way softness or sharpness shows up in your overall frame. That is why the best result often comes from combining measurements with the visual quiz. If your measurements and quiz point to nearby types, read both type descriptions and see which one feels more natural.</p>
+
+<h2>Who this Kibbe quiz is for</h2>
+<p>This Kibbe quiz is for anyone who wants style guidance based on proportions. It can be useful for men, women, and non-binary people. It can also be useful for plus-size bodies. Kibbe types are not limited to one gender or one body size.</p>
+<p>If you are looking for a Kibbe body type test for men, the same principles apply. You can use the result to think about jacket shape, shirt structure, pant lines, and overall fit. If you are shopping for yourself or helping someone else, focus on lines and balance rather than gendered fashion rules.</p>
+<p>The quiz is also for beginners. You do not need to know Kibbe terms before you start. The questions are written in plain language, and the result explains what to do next.</p>
+
+<h2>The 13 Kibbe body types</h2>
+<p>The Kibbe system groups 13 types into five families. These are the types you may get as your result.</p>
+<table>
+<caption>Kibbe families and types</caption>
+<thead>
+<tr>
+<th scope="col">Family</th>
+<th scope="col">Types</th>
+<th scope="col">General feel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dramatic</td>
+<td>Dramatic, Soft Dramatic</td>
+<td>Long, bold lines with sharpness; Soft Dramatic adds softness</td>
+</tr>
+<tr>
+<td>Natural</td>
+<td>Flamboyant Natural, Natural, Soft Natural</td>
+<td>Broad, relaxed lines with a natural, easy feel</td>
+</tr>
+<tr>
+<td>Classic</td>
+<td>Dramatic Classic, Classic, Soft Classic</td>
+<td>Balanced, even proportions with moderate lines</td>
+</tr>
+<tr>
+<td>Gamine</td>
+<td>Flamboyant Gamine, Gamine, Soft Gamine</td>
+<td>Compact, lively lines with contrast and a youthful feel</td>
+</tr>
+<tr>
+<td>Romantic</td>
+<td>Theatrical Romantic, Romantic</td>
+<td>Soft, rounded lines with gentle curves</td>
+</tr>
+</tbody>
+</table>
+<p>If your result is close to two types, that is normal. Neighboring types often share features. For example, Soft Natural and Soft Classic can feel similar, and Theatrical Romantic can share traits with both Romantic and Dramatic.</p>
+
+<h2>How to use your Kibbe result</h2>
+<p>Your result is meant to help you choose clothing lines that feel harmonious. It is not a set of strict rules. Use it as a style experiment.</p>
+<ul>
+<li><strong>Start with one category.</strong> Try jackets, necklines, or pants first instead of changing everything.</li>
+<li><strong>Look for balance.</strong> Notice whether structured, soft, long, cropped, or fitted pieces feel right on you.</li>
+<li><strong>Use photos.</strong> Take a simple mirror photo in a few outfits and compare the overall line.</li>
+<li><strong>Keep what works.</strong> If you love something outside your type, wear it. The type is a guide, not a limit.</li>
+<li><strong>Consider lifestyle.</strong> The best outfit is one that fits your body, your day, and your comfort.</li>
+</ul>
+<p>If you want to go deeper, pair your Kibbe result with the <a href="/face-shape-detector/">face shape detector</a> to think about glasses and hairstyles too.</p>
+
+<section>
+<h2>Frequently asked questions</h2>
+
+<h3>Is the Kibbe body type test free?</h3>
+<p>Yes. This Kibbe body type test free version lets you take the quiz without paying or creating an account. You can use the picture quiz or the measurements option.</p>
+
+<h3>How accurate is a Kibbe quiz?</h3>
+<p>It is a helpful starting point, not a final answer. Kibbe typing is subjective because it involves visual balance and personal judgment. Use the result as guidance and compare nearby types if you feel between them.</p>
+
+<h3>Can I use measurements instead of questions?</h3>
+<p>Yes. The measurements option can give you a useful starting point. For the best result, combine measurements with the visual quiz because bone shape and overall line also matter.</p>
+
+<h3>Does the Kibbe system apply to men and plus-size people?</h3>
+<p>Yes. Kibbe types are based on proportions and lines, not on gender or size. Men and plus-size people can use the system and may find the style lines helpful.</p>
+
+<h3>What are the 13 Kibbe types and five families?</h3>
+<p>The five families are Dramatic, Natural, Classic, Gamine, and Romantic. The 13 types are Dramatic, Soft Dramatic, Flamboyant Natural, Natural, Soft Natural, Dramatic Classic, Classic, Soft Classic, Flamboyant Gamine, Gamine, Soft Gamine, Theatrical Romantic, and Romantic.</p>
+
+<h3>Is this the official Kibbe test?</h3>
+<p>No. This is an independent, unofficial interpretation made for entertainment and style inspiration. It is not affiliated with or endorsed by David Kibbe or any Kibbe-related business.</p>
+
+<h3>What should I do with my result?</h3>
+<p>Use it to experiment with clothing lines, fabrics, and shapes. Start with one or two ideas, like jacket structure or neckline shape, and see what feels good. Your comfort and personal taste matter most.</p>
+</section>
+
+<h2>Style principles by type family</h2>
+<p>Each Kibbe family points toward a different overall feeling in clothing. Use these as broad starting points, not rules you have to follow.</p>
+<ul>
+<li><strong>Dramatic family:</strong> Long, clean lines, strong structure, and high contrast often feel natural. Simple outfits with sharp tailoring can work well.</li>
+<li><strong>Natural family:</strong> Relaxed fabrics, wider shapes, and less structured clothing often feel comfortable. Texture and easy layers can suit the natural feel.</li>
+<li><strong>Classic family:</strong> Balanced, even lines often look harmonious. Moderate tailoring, symmetry, and simple polish are useful starting points.</li>
+<li><strong>Gamine family:</strong> Contrast and compact shapes can create a lively look. Cropped pieces, mixed textures, and playful details may feel fun.</li>
+<li><strong>Romantic family:</strong> Soft fabrics, rounded lines, and gentle drape often suit the lush, curved feel. Look for pieces that move softly.</li>
+</ul>
+<p>Remember that your result is only one lens. Your lifestyle, comfort, age, culture, and personal taste all matter. If a recommended line feels like you, try it. If it does not, skip it.</p>
+
+<h2>Kibbe body type test romantic and soft types</h2>
+<p>Some people search specifically for a Kibbe body type test romantic result. Romantic and Theatrical Romantic types are usually described as soft, curvy, and rounded, with a gentle or lush feel. If your result is one of these, you might explore soft fabrics, rounded necklines, draping, and styles that follow the body without feeling tight.</p>
+<p>Soft Classic and Soft Natural types can share some softness, but the overall balance is different. Soft Classic often looks more balanced and symmetrical. Soft Natural often has a wider, more relaxed frame. If you feel between them, compare clothing lines in a mirror rather than focusing only on the type name.</p>
+
+<h2>Retaking the quiz</h2>
+<p>It is normal to get different results at different times. You may answer based on your mood, choose a different picture, or focus on a different feature. If you feel unsure, retake the quiz on another day and use the same approach each time. Compare the two results and read both descriptions. The type that repeatedly feels closest is usually more useful than a one-time answer.</p>
+
+<h2>Related tools</h2>
+<p>Try more free style tools on Glamour Style Daily.</p>
+<ul>
+<li><a href="/face-shape-detector/">Free face shape detector</a> — Find your face shape and get glasses and hairstyle ideas.</li>
+<li><a href="/tattoo-font-generator/">Free tattoo font generator</a> — Preview tattoo lettering styles for names, dates, and phrases.</li>
+<li><a href="/jean-size-calculator/">Jean size calculator</a> — Estimate a starting jean size using your measurements.</li>
+</ul>
+
+<p>The Kibbe system was created by David Kibbe. This quiz is an independent, unofficial interpretation made for entertainment and style inspiration. It is not affiliated with or endorsed by David Kibbe or any Kibbe-related business. Body typing is subjective, and no result says anything about anyone’s worth or how they should look.</p>
+
+</article>
+</BaseLayout>

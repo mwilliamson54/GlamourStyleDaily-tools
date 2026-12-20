@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroArt from '../components/HeroArt.astro';
+import { Image } from 'astro:assets';
+import heroStudioImg from '../assets/images/hero-studio.jpg';
+import tattooImg from '../assets/images/tattoo-editorial.jpg';
+import faceImg from '../assets/images/face-shape-editorial.jpg';
+import kibbeImg from '../assets/images/kibbe-editorial.jpg';
+import denimImg from '../assets/images/denim-editorial.jpg';
+
+const title = "Glamour Style Daily – Free Style & Beauty Tools";
+const description = "Free style and beauty tools that run in your browser. Try our tattoo font generator, face shape detector, Kibbe body type test, and jean size calculator.";
+
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': 'https://glamourstyledaily.com/#webpage',
+    url: 'https://glamourstyledaily.com/',
+    name: title,
+    description,
+    isPartOf: { '@id': 'https://glamourstyledaily.com/#website' },
+    about: { '@id': 'https://glamourstyledaily.com/#organization' },
+  },
+  {
+    '@type': 'ItemList',
+    name: 'Glamour Style Daily Browser Tools',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Free Tattoo Font Generator', url: 'https://glamourstyledaily.com/tattoo-font-generator/' },
+      { '@type': 'ListItem', position: 2, name: 'Free Face Shape Detector', url: 'https://glamourstyledaily.com/face-shape-detector/' },
+      { '@type': 'ListItem', position: 3, name: 'Free Kibbe Body Type Test', url: 'https://glamourstyledaily.com/kibbe-body-type-test/' },
+      { '@type': 'ListItem', position: 4, name: 'Jean Size Calculator', url: 'https://glamourstyledaily.com/jean-size-calculator/' },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Are the tools on Glamour Style Daily free?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Yes. The tools on this site are free to use. You can try them without creating an account.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I need to download an app?',
+        acceptedAnswer: { '@type': 'Answer', text: 'No. The tools run in your web browser. You can use them on a phone, tablet, or computer.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Are my photos uploaded?',
+        acceptedAnswer: { '@type': 'Answer', text: 'No. The face shape detector analyses photos on your device in your browser. Photos are not uploaded, saved, or sent anywhere.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'Are the results exact?',
+        acceptedAnswer: { '@type': 'Answer', text: 'No. The tools give helpful estimates and style starting points. Lighting, measurements, brand sizing, and personal taste can all affect what works best for you.' },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} pageClass="home" schema={schema}>
+<article class="article">
+<section class="home-hero">
+  <div class="home-hero__copy">
+    <h1>Free Style and Beauty Tools That Run in Your Browser</h1>
+<p>Glamour Style Daily is a small collection of free style and beauty tools you can use right now. No sign-up, no complicated setup. Just open a tool, try an idea, and get a useful result you can take with you.</p>
+<p>Our tools are built for everyday decisions: choosing tattoo lettering, understanding your face shape, exploring a Kibbe body type, or finding a starting jean size. Everything is designed to work in your browser, including on your phone.</p>
+    <div class="button-row" style="margin-top: 1.25rem;">
+      <a class="btn btn--primary" href="#tools-grid">Explore all 4 tools</a>
+      <a class="btn" href="/face-shape-detector/">Try face shape detector</a>
+    </div>
+  </div>
+  <HeroArt />
+</section>
+
+<h2 id="tools-grid">Our tools</h2>
+<div class="tool-launcher-grid">
+  <div class="tool-launcher-card">
+    <div class="tool-launcher-card__media">
+      <Image src={tattooImg} alt="Calligraphy pen, black ink bottle, and cream sketchpad for tattoo lettering planning" width={640} height={360} loading="eager" />
+      <span class="tool-launcher-card__badge">Type studio</span>
+    </div>
+    <div class="tool-launcher-card__body">
+      <h3>Tattoo Font Generator</h3>
+      <p>Type a name, date, or phrase and preview cursive, calligraphy, Old English, typewriter, handwriting, and serif lettering with placement scale studies and PNG export.</p>
+      <a class="btn btn--primary btn--small tool-launcher-card__cta" href="/tattoo-font-generator/">Open tattoo studio</a>
+    </div>
+  </div>
+
+  <div class="tool-launcher-card">
+    <div class="tool-launcher-card__media">
+      <Image src={faceImg} alt="Tortoiseshell eyeglasses and silk scarf on cream stone for face shape and eyewear styling" width={640} height={360} loading="eager" />
+      <span class="tool-launcher-card__badge">On-device privacy</span>
+    </div>
+    <div class="tool-launcher-card__body">
+      <h3>Face Shape Detector</h3>
+      <p>Estimate your face shape and eye shape privately in your browser using a photo, live camera, or demo silhouette, with tailored glasses and haircut guidance.</p>
+      <a class="btn btn--primary btn--small tool-launcher-card__cta" href="/face-shape-detector/">Open face detector</a>
+    </div>
+  </div>
+
+  <div class="tool-launcher-card">
+    <div class="tool-launcher-card__media">
+      <Image src={kibbeImg} alt="Tailored ivory blazer, plum silk blouse, and sage trousers on a minimalist studio rack" width={640} height={360} />
+      <span class="tool-launcher-card__badge">13 style lines</span>
+    </div>
+    <div class="tool-launcher-card__body">
+      <h3>Kibbe Body Type Test</h3>
+      <p>Take an illustrated 8-question visual quiz or switch to centimetre/inch measurements to explore your closest Kibbe style family and silhouette balance.</p>
+      <a class="btn btn--primary btn--small tool-launcher-card__cta" href="/kibbe-body-type-test/">Take Kibbe quiz</a>
+    </div>
+  </div>
+
+  <div class="tool-launcher-card">
+    <div class="tool-launcher-card__media">
+      <Image src={denimImg} alt="Folded raw indigo and vintage wash jeans with brass measuring tape on linen bench" width={640} height={360} />
+      <span class="tool-launcher-card__badge">US · UK · EU</span>
+    </div>
+    <div class="tool-launcher-card__body">
+      <h3>Jean Size Calculator</h3>
+      <p>Estimate a starting women’s or men’s denim size from height, weight, waist, hips, and inseam, adjusted for stretch vs. rigid fabric and slim to relaxed cuts.</p>
+      <a class="btn btn--primary btn--small tool-launcher-card__cta" href="/jean-size-calculator/">Calculate jean size</a>
+    </div>
+  </div>
+</div>
+
+<figure class="editorial-figure">
+  <Image src={heroStudioImg} alt="Glamour Style Daily editorial flatlay with gold glasses, fountain pen, fabric swatches, and selvedge denim" width={1180} height={664} />
+  <figcaption>Everyday style tools designed for real-world decisions — from lettering proofs to denim fit.</figcaption>
+</figure>
+
+<h3>Tattoo font generator</h3>
+<p>The <a href="/tattoo-font-generator/">free tattoo font generator</a> lets you type a name, date, number, or short phrase and preview it in different lettering styles. You can compare cursive, calligraphy, old English, typewriter, graffiti, fine line, Roman numerals, and more. It is a simple way to test tattoo ideas, check readability, and download a reference image to show your tattoo artist.</p>
+
+<h3>Face shape detector</h3>
+<p>The <a href="/face-shape-detector/">free face shape detector</a> helps you estimate your face shape from a photo or camera. It gives you a starting point for choosing glasses, hairstyles, and makeup balance. The tool also includes eye shape notes and style tips, so you can turn the result into practical choices.</p>
+
+<h3>Kibbe body type test</h3>
+<p>The <a href="/kibbe-body-type-test/">free Kibbe body type test</a> is a quick online quiz with pictures and an optional measurements mode. It helps you explore which Kibbe type may fit your proportions and gives you style ideas based on lines, shapes, and balance. It is an independent, unofficial tool made for style inspiration.</p>
+
+<h3>Jean size calculator</h3>
+<p>The <a href="/jean-size-calculator/">jean size calculator</a> helps you estimate a starting denim size using height, weight, waist, and hip measurements. It is useful when shopping online or comparing brands, especially when sizes vary between US, UK, and EU charts.</p>
+
+<h2>How we handle your photos</h2>
+<p>Privacy matters here. The face shape detector is designed to run on your device in your browser. Your photos and camera images are analysed locally. They are not uploaded, saved, or sent anywhere, and the site does not collect face measurements. The camera is only used after you choose to start it, and it stops when you finish.</p>
+<p>Our other tools do not need your photo. The tattoo font generator works from the text you type. The Kibbe quiz and jean size calculator work from the answers or measurements you enter. You can use the site without creating an account.</p>
+
+<h2>Why we built Glamour Style Daily</h2>
+<p>Style advice is everywhere, but it is often vague or hard to use. We wanted to make tools that give you something practical in a few minutes. A font preview you can download. A face shape estimate you can use when shopping for glasses. A Kibbe result that helps you think about lines and fit. A jean size starting point before you order.</p>
+<p>We keep the tools simple on purpose. You do not need to know special terms before you start. Each page explains what the result means and how to use it. When a result is only an estimate, we say so clearly. When a choice depends on personal taste, we leave room for that too.</p>
+
+<h2>How to get the best results</h2>
+<p>These tools work best when you give them clear input. For the tattoo font generator, try short text first and compare a few styles before you decide. For the face shape detector, use a front-facing photo with even light and keep your head level. For the Kibbe quiz, answer based on your overall bone structure and proportions, not on how you feel that day. For the jean size calculator, use waist and hip measurements when you can.</p>
+<p>It also helps to treat every result as a starting point. A tattoo artist will adapt lettering for your skin. A stylist may adjust a haircut for your hair texture. A clothing size can change by brand. The goal is to give you a better starting point, not a final answer.</p>
+
+<h2>How to choose the right tool</h2>
+<p>If you are planning body art, start with the tattoo font generator. It is the quickest way to test a name, quote, date, or number in different styles. Bring a downloaded preview to your artist instead of a final stencil. The artist can adjust the lettering for your skin and placement.</p>
+<p>If you are shopping for glasses or planning a haircut, start with the face shape detector. It gives you a simple shape result and turns it into frame and hairstyle ideas. Use a clear photo, because angle and lighting can change the result.</p>
+<p>If you are trying to understand clothing lines, start with the Kibbe body type test. It is useful for exploring whether sharp, soft, long, compact, structured, or relaxed lines feel more natural on you. Treat the result as a style experiment.</p>
+<p>If you are buying jeans online, use the jean size calculator before you order. Add waist and hip measurements if you have them. Check the brand chart too, because sizing varies widely.</p>
+
+<h2>Built for real decisions</h2>
+<p>A style tool should help you do something. That is the standard we use when we build and write about each tool. A tattoo preview should help you talk to an artist. A face shape result should help you narrow down frames or haircuts. A Kibbe result should give you outfit ideas you can test. A jean size estimate should reduce the guesswork when you shop.</p>
+<p>We keep the language simple because style topics can become confusing fast. You do not need to understand every fashion term before you begin. Each page explains what the result means, what affects it, and how to use it in a practical way.</p>
+
+<h2>What makes these tools different</h2>
+<p>Glamour Style Daily focuses on browser-based tools instead of long feeds of generic content. That means you can do something useful right away. The pages are built to load quickly, work on mobile, and explain the result in plain language.</p>
+<p>We also care about honest guidance. We do not promise perfect results. We do not use body-shaming language. We do not tell you there is one right way to look. Style is personal. A good tool should help you explore options, not pressure you into a rule.</p>
+
+<h2>Popular tools to try first</h2>
+<ul>
+<li><a href="/tattoo-font-generator/">Tattoo font generator</a> — Preview names, dates, and phrases in tattoo lettering styles.</li>
+<li><a href="/face-shape-detector/">Face shape detector</a> — Get a private on-device estimate from a photo or camera.</li>
+<li><a href="/kibbe-body-type-test/">Kibbe body type test</a> — Take a quick quiz with pictures or measurements.</li>
+<li><a href="/jean-size-calculator/">Jean size calculator</a> — Find a starting jean size before you buy.</li>
+</ul>
+
+<h2>Using the tools together</h2>
+<p>Each tool works on its own, but they can also help you think about one bigger style decision. If you are planning a new look, start with the face shape detector to explore glasses or hair. Then use the Kibbe test to think about clothing lines. If you want a small detail that feels personal, use the tattoo font generator to test a word or date. If you are updating your wardrobe, use the jean size calculator before you shop.</p>
+<p>The goal is not to match one label and follow it forever. The goal is to understand what feels balanced, comfortable, and true to you. You might like sharp lines in clothing and soft lettering in a tattoo. You might choose a haircut based on your face shape and ignore a Kibbe suggestion that does not suit your lifestyle. That is normal.</p>
+
+<h2>A simple note about results</h2>
+<p>A result is only useful if it helps you make a choice. After using any tool, ask yourself three questions: Does this result feel like me? Does it fit the situation? Can I actually use it? If the answer is no, try another option. These tools are here to make style decisions easier, not to tell you who you are.</p>
+<p>Take what helps, leave what does not, and keep experimenting. Style is personal, and the best result is the one you feel good using.</p>
+
+<h2>Frequently asked questions</h2>
+<section>
+<h3>Are the tools on Glamour Style Daily free?</h3>
+<p>Yes. The tools on this site are free to use. You can try them without creating an account.</p>
+
+<h3>Do I need to download an app?</h3>
+<p>No. The tools run in your web browser. You can use them on a phone, tablet, or computer.</p>
+
+<h3>Are my photos uploaded?</h3>
+<p>No. The face shape detector analyses photos on your device in your browser. Photos are not uploaded, saved, or sent anywhere.</p>
+
+<h3>Are the results exact?</h3>
+<p>No. The tools give helpful estimates and style starting points. Lighting, measurements, brand sizing, and personal taste can all affect what works best for you.</p>
+</section>
+
+<h2>Privacy and trust</h2>
+<p>We know that style tools can involve personal details. That is why our face tool keeps photo processing on your device. We also keep the other tools simple. The tattoo tool works from text. The Kibbe quiz works from visual answers or measurements. The jean calculator works from numbers you enter.</p>
+<p>We explain limits plainly. A face shape result can change with lighting. A denim estimate can change by brand. A Kibbe result is subjective. A tattoo font looks different on healed skin. Honest limits are more useful than perfect-sounding promises.</p>
+
+<h2>Our editorial standards</h2>
+<p>We aim to keep our content practical, original, and easy to understand. We update pages when tools or guidance change. You can read more about how we create and review content on our <a href="/editorial-policy/">editorial policy</a> page.</p>
+
+</article>
+</BaseLayout>

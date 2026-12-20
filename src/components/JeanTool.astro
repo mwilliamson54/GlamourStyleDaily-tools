@@ -1,0 +1,449 @@
+---
+const fields = [
+  { id: 'j-height', label: 'Height', cm: 'cm', inch: 'in' },
+  { id: 'j-weight', label: 'Weight', cm: 'kg', inch: 'lb' },
+  { id: 'j-waist', label: 'Waist', cm: 'cm', inch: 'in' },
+  { id: 'j-hips', label: 'Hips', cm: 'cm', inch: 'in' },
+  { id: 'j-inseam', label: 'Inseam (optional)', cm: 'cm', inch: 'in' },
+];
+---
+
+<section class="jean-tool tool-card" aria-labelledby="jean-tool-heading">
+  <div class="tool-head">
+    <span class="tool-kicker">Live tool · Denim drawer</span>
+    <h2 id="jean-tool-heading">Find a starting jean size in seconds</h2>
+    <p>
+      Use height and weight for a quick estimate, or add waist and hips for a much better starting
+      point. Compare US, UK, EU, and men’s waist × inseam sizing.
+    </p>
+  </div>
+
+  <div class="jean-grid">
+    <div class="panel jean-form-panel">
+      <div class="jean-topline">
+        <span class="control-label">Units</span>
+        <div class="segmented" role="group" aria-label="Measurement units">
+          <button class="btn jean-unit is-active" type="button" data-unit="cm" aria-pressed="true">cm / kg</button>
+          <button class="btn jean-unit" type="button" data-unit="in" aria-pressed="false">in / lb</button>
+        </div>
+      </div>
+
+      <div class="jean-fields">
+        {fields.map((field) => (
+          <label class="jean-field" for={field.id}>
+            <span>{field.label}</span>
+            <span class="input-wrap">
+              <input class="number-input" id={field.id} type="number" min="1" step="0.1" inputmode="decimal" />
+              <small data-unit-label={field.id}>{field.cm}</small>
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <div class="jean-option-group">
+        <span class="control-label">Sizing system</span>
+        <div class="segmented" role="group" aria-label="Sizing system">
+          <button class="btn jean-sizing is-active" type="button" data-sizing="women" aria-pressed="true">Women</button>
+          <button class="btn jean-sizing" type="button" data-sizing="men" aria-pressed="false">Men</button>
+        </div>
+      </div>
+
+      <div class="jean-option-group">
+        <span class="control-label">Fabric</span>
+        <div class="segmented" role="group" aria-label="Fabric type">
+          <button class="btn jean-fit is-active" type="button" data-fit="stretch" aria-pressed="true">Stretch</button>
+          <button class="btn jean-fit" type="button" data-fit="rigid" aria-pressed="false">Rigid denim</button>
+        </div>
+      </div>
+
+      <div class="jean-option-group">
+        <span class="control-label">Cut</span>
+        <div class="segmented" role="group" aria-label="Jean cut">
+          <button class="btn jean-cut" type="button" data-cut="slim" aria-pressed="false">Slim</button>
+          <button class="btn jean-cut is-active" type="button" data-cut="straight" aria-pressed="true">Straight</button>
+          <button class="btn jean-cut" type="button" data-cut="relaxed" aria-pressed="false">Relaxed</button>
+        </div>
+      </div>
+
+      <div class="button-row jean-actions">
+        <button class="btn btn--primary" id="jean-calc" type="button">Calculate my size</button>
+        <button class="btn" id="jean-example" type="button">Try example</button>
+        <button class="btn" id="jean-clear" type="button">Clear</button>
+      </div>
+      <p class="status" id="jean-status" role="status" aria-live="polite">
+        Add as many measurements as you have. Blank fields are estimated.
+      </p>
+    </div>
+
+    <div class="result-card jean-result" id="jean-result" hidden aria-live="polite"></div>
+  </div>
+
+  <p class="tool-hint">
+    Sizing varies by brand, cut, and fabric. Use this as a starting size, then check the brand’s own
+    measurement chart before you order.
+  </p>
+</section>
+
+<script>
+  const rootElement = document.querySelector('.jean-tool');
+
+  if (rootElement) {
+    const root = rootElement;
+    interface JeanState {
+      unit: 'cm' | 'in';
+      sizing: 'women' | 'men';
+      fit: 'stretch' | 'rigid';
+      cut: 'slim' | 'straight' | 'relaxed';
+    }
+
+    const state: JeanState = {
+      unit: 'cm',
+      sizing: 'women',
+      fit: 'stretch',
+      cut: 'straight',
+    };
+
+    const placeholders = {
+      cm: { 'j-height': '170', 'j-weight': '65', 'j-waist': '76', 'j-hips': '98', 'j-inseam': '78' },
+      in: { 'j-height': '67', 'j-weight': '143', 'j-waist': '30', 'j-hips': '38.5', 'j-inseam': '31' },
+    };
+
+    const womenSizes = [
+      { us: 0, waist: 25 },
+      { us: 2, waist: 26 },
+      { us: 4, waist: 27 },
+      { us: 6, waist: 28 },
+      { us: 8, waist: 29 },
+      { us: 10, waist: 30.5 },
+      { us: 12, waist: 32 },
+      { us: 14, waist: 34 },
+      { us: 16, waist: 36 },
+      { us: 18, waist: 38 },
+      { us: 20, waist: 40 },
+      { us: 22, waist: 42 },
+    ];
+
+    const result = root.querySelector('#jean-result') as HTMLElement;
+    const status = root.querySelector('#jean-status') as HTMLElement;
+
+    function clamp(value: number, min: number, max: number) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function value(id: string) {
+      return Number((root.querySelector(`#${id}`) as HTMLInputElement).value);
+    }
+
+    function toInches(valueCm: number) {
+      return state.unit === 'cm' ? valueCm / 2.54 : valueCm;
+    }
+
+    function nearestWomenSize(waistInches: number) {
+      return womenSizes.reduce((best, size) =>
+        Math.abs(size.waist - waistInches) < Math.abs(best.waist - waistInches) ? size : best,
+      );
+    }
+
+    function euSize(us: number) {
+      return us + 32;
+    }
+
+    function ukSize(us: number) {
+      return us + 4;
+    }
+
+    function calculate() {
+      const rawHeight = value('j-height');
+      const rawWeight = value('j-weight');
+      const rawWaist = value('j-waist');
+      const rawHips = value('j-hips');
+      const rawInseam = value('j-inseam');
+
+      const hasWaist = Number.isFinite(rawWaist) && rawWaist > 0;
+      const hasHips = Number.isFinite(rawHips) && rawHips > 0;
+      const hasHeight = Number.isFinite(rawHeight) && rawHeight > 0;
+      const hasWeight = Number.isFinite(rawWeight) && rawWeight > 0;
+
+      if (!hasWaist && !hasHips && !(hasHeight && hasWeight)) {
+        status.textContent = 'Enter at least your waist or hips, or both height and weight (or click Try example).';
+        return;
+      }
+
+      const heightCm = hasHeight ? (state.unit === 'cm' ? rawHeight : rawHeight * 2.54) : state.sizing === 'men' ? 180 : 166;
+      const weightKg = hasWeight ? (state.unit === 'cm' ? rawWeight : rawWeight / 2.20462) : state.sizing === 'men' ? 78 : 66;
+      const bmi = weightKg / Math.pow(heightCm / 100, 2);
+
+      let waistIn = hasWaist ? toInches(rawWaist) : 0;
+      let hipIn = hasHips ? toInches(rawHips) : 0;
+
+      if (!waistIn) {
+        const base = state.sizing === 'men' ? 30 : 27.5;
+        waistIn = clamp(base + (bmi - 22) * (state.sizing === 'men' ? 1.3 : 1.05), 24, 46);
+      }
+      if (!hipIn) {
+        hipIn = waistIn + (state.sizing === 'men' ? 4.5 : 9.5);
+      }
+
+      const confidence = hasWaist && hasHips ? 'Higher confidence' : hasWaist || hasHips ? 'Medium confidence' : 'Rough estimate';
+      const measured = `
+        <li>Waist used: <strong>${waistIn.toFixed(1)} in</strong> · Hips used: <strong>${hipIn.toFixed(1)} in</strong></li>
+        <li>Best for <strong>${state.fit === 'stretch' ? 'stretch denim' : 'rigid denim'}</strong> in a <strong>${state.cut}</strong> cut.</li>
+      `;
+
+      if (state.sizing === 'women') {
+        const waistSize = nearestWomenSize(waistIn).us;
+        const hipSize = nearestWomenSize(hipIn - 9.5).us;
+        let recommendation = Math.max(waistSize, hipSize);
+
+        if (state.fit === 'rigid' && hipSize > waistSize) recommendation += 2;
+        if (state.cut === 'relaxed' && hipSize > waistSize) recommendation += 2;
+        recommendation = clamp(recommendation, 0, 22);
+
+        const high = clamp(recommendation + 2, 0, 24);
+        const low = clamp(recommendation, 0, 24);
+
+        result.innerHTML = `
+          <span class="result-card__eyebrow">${confidence} · women’s denim</span>
+          <p class="result-card__title">US ${low}–${high}</p>
+          <p><strong>Try first:</strong> US ${recommendation} · UK ${ukSize(recommendation)} · EU ${euSize(recommendation)}</p>
+          <p>Your waist points to US ${waistSize}; your hips point to US ${hipSize}. We chose the larger starting point because jeans must fit over the seat and thighs.</p>
+          <ul>${measured}<li>If you are between sizes, order the smaller one for stretch denim and the larger one for rigid denim.</li></ul>
+          <div class="button-row" style="margin-top: 0.9rem;">
+            <button class="btn btn--small" id="jean-copy" type="button">Copy size summary</button>
+          </div>
+        `;
+      } else {
+        const waistNumber = Math.round(waistIn);
+        const heightIn = toInches(heightCm);
+        const estimatedInseam = rawInseam > 0 ? toInches(rawInseam) : heightIn < 68 ? 30 : heightIn < 72 ? 32 : heightIn < 75 ? 34 : 36;
+        const inseamNumber = clamp(Math.round(estimatedInseam / 2) * 2, 28, 38);
+
+        result.innerHTML = `
+          <span class="result-card__eyebrow">${confidence} · men’s denim</span>
+          <p class="result-card__title">${waistNumber} × ${inseamNumber}</p>
+          <p><strong>Try first:</strong> waist ${waistNumber} in · inseam ${inseamNumber} in. This is the standard men’s waist × length format.</p>
+          <ul>${measured}<li>${rawInseam > 0 ? 'Your inseam was used.' : 'Inseam was estimated from height — measure inside leg for a closer fit.'}</li></ul>
+          <div class="button-row" style="margin-top: 0.9rem;">
+            <button class="btn btn--small" id="jean-copy" type="button">Copy size summary</button>
+          </div>
+        `;
+      }
+
+      result.querySelector('#jean-copy')?.addEventListener('click', async (event) => {
+        const btn = event.currentTarget as HTMLButtonElement;
+        const title = result.querySelector('.result-card__title')?.textContent ?? '';
+        const summary = `Starting jean size (${state.sizing}, ${state.fit}, ${state.cut}): ${title} — Waist ${waistIn.toFixed(1)} in, Hips ${hipIn.toFixed(1)} in`;
+        try {
+          await navigator.clipboard.writeText(summary);
+          btn.textContent = 'Copied!';
+          window.setTimeout(() => (btn.textContent = 'Copy size summary'), 1400);
+        } catch {
+          btn.textContent = 'Copy unavailable';
+        }
+      });
+
+      result.hidden = false;
+      status.textContent = `${confidence}. Check the brand chart before ordering.`;
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function setToggle(selector: string, key: keyof JeanState, value: string) {
+      root.querySelectorAll<HTMLButtonElement>(selector).forEach((button) => {
+        const active = button.dataset[key as 'unit' | 'sizing' | 'fit' | 'cut'] === value;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function applyUnit(next: 'cm' | 'in') {
+      if (next === state.unit) return;
+
+      ['j-height', 'j-weight', 'j-waist', 'j-hips', 'j-inseam'].forEach((id) => {
+        const input = root.querySelector(`#${id}`) as HTMLInputElement;
+        if (!input.value) return;
+        const current = Number(input.value);
+        let converted: number;
+
+        if (id === 'j-weight') {
+          converted = state.unit === 'cm' ? current * 2.20462 : current / 2.20462;
+        } else {
+          converted = state.unit === 'cm' ? current / 2.54 : current * 2.54;
+        }
+
+        input.value = String(Math.round(converted * 10) / 10);
+      });
+
+      state.unit = next;
+      setToggle('.jean-unit', 'unit', next);
+      root.querySelectorAll<HTMLElement>('[data-unit-label]').forEach((label) => {
+        const id = label.dataset.unitLabel!;
+        label.textContent = id === 'j-weight' ? (next === 'cm' ? 'kg' : 'lb') : next === 'cm' ? 'cm' : 'in';
+      });
+      Object.entries(placeholders[next]).forEach(([id, placeholder]) => {
+        (root.querySelector(`#${id}`) as HTMLInputElement).placeholder = placeholder;
+      });
+      status.textContent = `Units switched to ${next === 'cm' ? 'centimetres and kilograms' : 'inches and pounds'}.`;
+    }
+
+    root.querySelector('#jean-calc')!.addEventListener('click', calculate);
+
+    root.querySelector('#jean-example')!.addEventListener('click', () => {
+      Object.entries(placeholders[state.unit]).forEach(([id, val]) => {
+        (root.querySelector(`#${id}`) as HTMLInputElement).value = val;
+      });
+      calculate();
+    });
+
+    root.querySelector('#jean-clear')!.addEventListener('click', () => {
+      root.querySelectorAll<HTMLInputElement>('.number-input').forEach((input) => (input.value = ''));
+      result.hidden = true;
+      status.textContent = 'Fields cleared. Add any measurements you know.';
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('.jean-unit').forEach((button) => {
+      button.addEventListener('click', () => applyUnit(button.dataset.unit as 'cm' | 'in'));
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-sizing]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.sizing = button.dataset.sizing as 'women' | 'men';
+        setToggle('.jean-sizing', 'sizing', state.sizing);
+        status.textContent = `Sizing switched to ${state.sizing === 'women' ? 'women’s' : 'men’s'} jeans.`;
+        if (!result.hidden) calculate();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-fit]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.fit = button.dataset.fit as 'stretch' | 'rigid';
+        setToggle('.jean-fit', 'fit', state.fit);
+        status.textContent = state.fit === 'stretch' ? 'Stretch denim gives a little more room.' : 'Rigid denim needs a more accurate size.';
+        if (!result.hidden) calculate();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-cut]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.cut = button.dataset.cut as 'slim' | 'straight' | 'relaxed';
+        setToggle('.jean-cut', 'cut', state.cut);
+        status.textContent = `${state.cut[0].toUpperCase()}${state.cut.slice(1)} cut selected.`;
+        if (!result.hidden) calculate();
+      });
+    });
+
+    root.querySelectorAll<HTMLInputElement>('.number-input').forEach((input) => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          calculate();
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  .jean-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .jean-form-panel {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .jean-topline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .jean-topline .control-label {
+    margin: 0;
+  }
+
+  .jean-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .jean-field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .jean-field > span:first-child {
+    color: var(--plum);
+    font-family: var(--ui);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-wrap .number-input {
+    padding-right: 3rem;
+  }
+
+  .input-wrap small {
+    position: absolute;
+    top: 50%;
+    right: 0.85rem;
+    color: var(--ink-soft);
+    font-family: var(--ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .jean-option-group {
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--line);
+  }
+
+  .jean-option-group .control-label {
+    margin-bottom: 0.35rem;
+  }
+
+  .jean-result {
+    min-height: 320px;
+  }
+
+  .jean-result .result-card__title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+  }
+
+  .jean-result p strong {
+    color: var(--plum);
+  }
+
+  .jean-result ul {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    .jean-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .jean-fields {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

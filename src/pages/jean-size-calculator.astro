@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JeanTool from '../components/JeanTool.astro';
+import { Image } from 'astro:assets';
+import denimImg from '../assets/images/denim-editorial.jpg';
+
+const title = "Jean Size Calculator by Height and Weight – Free";
+const description = "Use our jean size calculator by height and weight to estimate a starting denim size. Check waist and hip tips for men and women, including UK sizing.";
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://glamourstyledaily.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Jean Size Calculator', item: 'https://glamourstyledaily.com/jean-size-calculator/' },
+    ],
+  },
+  {
+    '@type': 'WebApplication',
+    name: 'Jean Size Calculator by Height and Weight',
+    url: 'https://glamourstyledaily.com/jean-size-calculator/',
+    description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'HowTo',
+    name: 'How to calculate your starting jean size',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: 'Enter your details', text: 'Add your height and weight, and include waist, hips, and inseam when available.' },
+      { '@type': 'HowToStep', position: 2, name: 'Select sizing and fabric', text: 'Choose women’s or men’s sizing, stretch or rigid denim, and slim, straight, or relaxed cut.' },
+      { '@type': 'HowToStep', position: 3, name: 'Get your starting size', text: 'View your estimated US, UK, EU, or waist × inseam starting size and compare it to the brand chart.' },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why do I wear different jean sizes in different brands?', acceptedAnswer: { '@type': 'Answer', text: 'Brands use different size charts, cuts, vanity sizing, and stretch denim blends. Always compare your measurements to the brand chart.' } },
+      { '@type': 'Question', name: 'How do I convert UK jean sizes?', acceptedAnswer: { '@type': 'Answer', text: 'UK sizes differ from US and EU sizes. Use a conversion table as a starting point and check the brand’s waist measurement in inches or centimetres.' } },
+      { '@type': 'Question', name: 'Should men and women use the same jean size calculator?', acceptedAnswer: { '@type': 'Answer', text: 'The calculator gives starting estimates for both, using numbered US/UK/EU sizes for women and waist × inseam for men.' } },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} pageClass="tool-page" schema={schema}>
+<nav aria-label="Breadcrumb">
+<ol>
+<li><a href="/">Home</a></li>
+<li>Jean Size Calculator</li>
+</ol>
+</nav>
+
+<article class="article">
+<h1>Jean Size Calculator by Height and Weight</h1>
+<p>Use this jean size calculator by height and weight to get a quick starting point before you buy denim. Sizing varies a lot between brands, so no calculator can promise a perfect fit. But a good estimate can help you choose a starting size, compare waist and hip measurements, and avoid guessing from scratch.</p>
+<p>This free tool is useful if you are shopping online, switching brands, or trying to understand the difference between men’s, women’s, and UK jean sizes. Enter your details, get an estimate, then use the fit tips below to fine-tune your choice.</p>
+
+
+<JeanTool />
+
+<figure class="editorial-figure">
+  <Image src={denimImg} alt="Folded raw indigo selvedge and vintage wash jeans with a brass measuring tape on a linen bench" width={1180} height={664} />
+  <figcaption>Measuring waist, hips, and inseam accurately removes most of the guesswork from online denim shopping.</figcaption>
+</figure>
+
+
+
+<h2>How this jean size calculator works</h2>
+<ol>
+<li><strong>Enter your details.</strong> Add your height and weight, and if you have them, your waist and hip measurements. More details usually give a better estimate.</li>
+<li><strong>Get a starting size.</strong> The calculator suggests a likely jean size range based on common sizing patterns.</li>
+<li><strong>Check the fit guide.</strong> Use the waist, hip, rise, and inseam tips below to adjust for the brand and style you want.</li>
+</ol>
+
+<h2>Jean size calculator height and weight: what to expect</h2>
+<p>A jean size calculator height weight estimate is a helpful shortcut, but it is only a starting point. Height and weight can suggest a general size range, yet two people with the same height and weight can need different jeans. Body shape, waist-to-hip ratio, leg shape, and where you carry weight all affect fit.</p>
+<p>That is why the best use of this calculator is to narrow your options. Instead of trying five random sizes, you can start with one or two likely sizes. If you are between sizes, the right choice often depends on the fabric. Stretch denim may feel comfortable in the smaller size, while rigid denim may need the larger size.</p>
+<p>If you do not know your measurements, start with height and weight. If you do know your waist and hips, add them. A jean size calculator based on height and weight gives a rough estimate; adding waist and hips makes it much more useful.</p>
+
+<h2>Jean size calculator waist and hips for a better fit</h2>
+<p>Waist and hip measurements are the most important numbers for jeans. A jean size calculator waist and hips result is usually more reliable than height and weight alone because jeans sit on specific parts of your body.</p>
+<p>To measure your waist, wrap a tape measure around the narrowest part of your waist or where you want the jeans to sit. For low-rise jeans, that may be lower than your natural waist. To measure your hips, wrap the tape around the fullest part of your hips and seat. Keep the tape level and snug, but not tight.</p>
+<p>If your waist and hips point to different sizes, choose based on the fit and fabric. For rigid jeans, it is often safer to fit the hips and have the waist adjusted. For stretch jeans, you may be able to fit closer to your waist. Also check the rise. High-rise, mid-rise, and low-rise jeans can fit very differently even in the same size.</p>
+
+<h2>Jean size calculator for women and men</h2>
+<p>Denim sizing is not the same for everyone. A jean size calculator women use often works with numbered sizes like 6, 8, 10, or 12, and sometimes waist-inch sizes. A jean size calculator men use usually starts with waist and inseam measurements in inches, such as 32x30.</p>
+<p>But the real difference is not just the label. Cuts vary by hip room, thigh room, rise, and leg shape. Women’s jeans may be sized differently across brands, and vanity sizing can make the same body fit a 10 in one store and a 12 in another. Men’s jeans are often more straightforward, but fit still changes by cut, such as slim, straight, relaxed, or athletic.</p>
+<p>The best approach is to use the calculator as a starting point, then check the brand’s size chart. If you are shopping for a unisex or men’s-style fit and you usually buy women’s sizes, compare your waist and hip measurements to the brand chart instead of relying on the number alone.</p>
+
+<h2>Jean size calculator UK and international sizing</h2>
+<p>If you need a jean size calculator UK result, remember that UK sizes can differ from US and EU sizes. A UK 12 is not the same as a US 12 in many brands. Some denim uses waist inches, which can be easier to compare across countries, but even then the fit can vary.</p>
+<p>When shopping internationally, look for the waist measurement in inches or centimeters. That gives you a more reliable comparison than the size label. Also check inseam length, especially if you are tall, petite, or buying cropped styles on purpose.</p>
+<table>
+<caption>General size comparison (starting point only)</caption>
+<thead>
+<tr>
+<th scope="col">US</th>
+<th scope="col">UK</th>
+<th scope="col">EU</th>
+<th scope="col">Waist (approx.)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>36</td>
+<td>27 in</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10</td>
+<td>38</td>
+<td>28 in</td>
+</tr>
+<tr>
+<td>8</td>
+<td>12</td>
+<td>40</td>
+<td>29 in</td>
+</tr>
+<tr>
+<td>10</td>
+<td>14</td>
+<td>42</td>
+<td>31 in</td>
+</tr>
+<tr>
+<td>12</td>
+<td>16</td>
+<td>44</td>
+<td>33 in</td>
+</tr>
+</tbody>
+</table>
+<p>Use this table as a rough guide only. Brands vary, and the best size depends on the cut and fabric.</p>
+
+<h2>Fit tips before you buy</h2>
+<ul>
+<li><strong>Check the fabric.</strong> Stretch denim gives more room. Rigid denim needs a more accurate size.</li>
+<li><strong>Look at the rise.</strong> A high-rise jean fits differently than a low-rise jean in the same size.</li>
+<li><strong>Compare measurements, not just labels.</strong> A size 10 can mean different things across brands.</li>
+<li><strong>Read the inseam.</strong> Length matters as much as waist, especially for boots or cropped looks.</li>
+<li><strong>Between sizes?</strong> Think about how you want the jeans to feel and whether the fabric will relax with wear.</li>
+<li><strong>Check the return policy.</strong> When shopping online, a backup size can save time.</li>
+</ul>
+
+<section>
+<h2>Frequently asked questions</h2>
+
+<h3>How accurate is a jean size calculator by height and weight?</h3>
+<p>It gives a rough starting point. Height and weight help estimate a general range, but waist, hips, body shape, and brand sizing make a big difference. For better accuracy, add your waist and hip measurements.</p>
+
+<h3>What measurements do I need for jeans?</h3>
+<p>The most useful measurements are waist, hips, and inseam. Height and weight can help if you do not know your measurements, but waist and hips usually give a better size estimate.</p>
+
+<h3>Why do I wear different jean sizes in different brands?</h3>
+<p>Brands use different size charts, cuts, and fabrics. Vanity sizing and stretch denim can also change the number you wear. Always compare your measurements to the brand’s chart when possible.</p>
+
+<h3>How do I convert UK jean sizes?</h3>
+<p>UK sizes are often different from US and EU sizes. Use a conversion table as a starting point, but check the brand’s waist measurement in inches or centimeters for the best match.</p>
+
+<h3>Should men and women use the same jean size calculator?</h3>
+<p>The calculator can give a starting estimate for both, but the sizing systems are different. Men’s jeans often use waist and inseam measurements, while women’s jeans may use numbered sizes. Always check the fit guide for the style you are buying.</p>
+</section>
+
+<h2>Common jean sizing mistakes</h2>
+<p>Jeans can fit differently for many reasons. Avoiding a few common mistakes can make online shopping easier.</p>
+<ul>
+<li><strong>Using only one number.</strong> Waist size alone does not show how jeans will fit your hips, thighs, or seat.</li>
+<li><strong>Ignoring the rise.</strong> High-rise and low-rise jeans sit in different places, so your waist measurement may need to be taken at different points.</li>
+<li><strong>Forgetting inseam.</strong> A perfect waist fit still matters less if the length is wrong for your height and shoes.</li>
+<li><strong>Assuming all stretch is the same.</strong> Some denim relaxes during wear, while other fabric keeps its shape.</li>
+<li><strong>Copying someone else’s size.</strong> Two people with similar height and weight can need different sizes.</li>
+</ul>
+
+<h2>How to measure for jeans at home</h2>
+<p>Use a soft tape measure and wear thin clothing. For your waist, measure where you want the jeans to sit. Keep the tape level and comfortable. For your hips, measure around the fullest part of your seat. For your inseam, measure from the top of your inner thigh to your ankle, or use a pair of jeans that already fits and measure the inside leg seam.</p>
+<p>If you are between measurements, write down both sizes. That way, when you read a brand chart, you can see which size is closer to your waist and which is closer to your hips. This is especially helpful for curvier shapes, athletic thighs, or straight body shapes.</p>
+
+<h2>Fabric, cut, and comfort</h2>
+<p>Denim is not one fabric. Rigid cotton jeans may feel firm at first and soften with wear. Stretch jeans often feel easier right away, but they may lose shape if they are too large. The cut also matters. Straight, slim, bootcut, wide-leg, and relaxed styles can all fit differently in the same labeled size.</p>
+<p>Choose based on how you want the jeans to look and feel. If you want structure, look for less stretch and check the hip fit. If you want comfort and movement, stretch denim may help. The calculator gives you a starting point, but your own comfort is the final guide.</p>
+
+<h2>Related tools</h2>
+<p>Try more free style tools on Glamour Style Daily.</p>
+<ul>
+<li><a href="/kibbe-body-type-test/">Free Kibbe body type test</a> — Explore your Kibbe style type with a quick quiz.</li>
+<li><a href="/face-shape-detector/">Free face shape detector</a> — Find your face shape and get glasses and hairstyle ideas.</li>
+<li><a href="/tattoo-font-generator/">Free tattoo font generator</a> — Preview tattoo lettering styles for names, dates, and phrases.</li>
+</ul>
+
+<p>Note: This calculator provides an estimate for style planning only. Sizing varies by brand, cut, and fabric. For the best fit, compare your measurements with the brand’s size chart.</p>
+
+</article>
+</BaseLayout>
